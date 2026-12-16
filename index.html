@@ -1,0 +1,2912 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Petualangan Anak Tertib - Pendidikan Pancasila Kelas IV SD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       2D CARTOON THEME & ANIMATIONS (NO COUNTDOWN TIMERS)
+       ========================================================================= */
+    :root {
+      --sky-top: #38bdf8;
+      --sky-mid: #bae6fd;
+      --grass-light: #86efac;
+      --grass-main: #22c55e;
+      --grass-dark: #15803d;
+      --wood-light: #fbbf24;
+      --wood-main: #d97706;
+      --wood-dark: #78350f;
+      --ink: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', 'Fredoka', system-ui, sans-serif;
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 62%, #bbf7d0 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, .font-cartoon {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
+
+    @keyframes sunRise {
+      0% { transform: translateY(70px) scale(0.85); opacity: 0.4; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    @keyframes cloudDrift {
+      0% { transform: translateX(-180px); }
+      100% { transform: translateX(calc(100vw + 220px)); }
+    }
+    @keyframes birdFly {
+      0% { transform: translate(-90px, 18px); }
+      50% { transform: translate(50vw, -10px); }
+      100% { transform: translate(calc(100vw + 120px), 12px); }
+    }
+    @keyframes treeSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.55; transform: scale(0.88); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    @keyframes nanaWalkIn {
+      0% { transform: translateX(-220px); opacity: 0; }
+      75% { transform: translateX(8px); opacity: 1; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes nanaBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-28deg); }
+      75% { transform: rotate(18deg); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.82) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.94); opacity: 0.9; }
+      50% { transform: scale(1.15); opacity: 0.35; }
+      100% { transform: scale(0.94); opacity: 0.9; }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes celebrateGlow {
+      0%, 100% { filter: drop-shadow(0 0 6px #fde047); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 20px #facc15); transform: scale(1.015); }
+    }
+
+    .screen {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Tactile 2D Cartoon Buttons */
+    .c-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+      border: 3px solid #ffffff;
+      border-radius: 9999px;
+      box-shadow: 0 5px 0 #9a3412, 0 8px 18px rgba(15, 23, 42, 0.2);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      text-shadow: 0 2px 0 rgba(124, 45, 18, 0.65);
+      position: relative;
+      z-index: 10;
+    }
+    .c-btn:hover { filter: brightness(1.05); transform: translateY(-2px); }
+    .c-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #9a3412; }
+    .c-btn.blue {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      box-shadow: 0 5px 0 #075985, 0 8px 18px rgba(15, 23, 42, 0.2);
+    }
+    .c-btn.blue:active { box-shadow: 0 2px 0 #075985; }
+    .c-btn.green {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      box-shadow: 0 5px 0 #14532d, 0 8px 18px rgba(15, 23, 42, 0.2);
+    }
+    .c-btn.green:active { box-shadow: 0 2px 0 #14532d; }
+    .c-btn.purple {
+      background: linear-gradient(180deg, #c084fc 0%, #7e22ce 100%);
+      box-shadow: 0 5px 0 #581c87, 0 8px 18px rgba(15, 23, 42, 0.2);
+    }
+    .c-btn.purple:active { box-shadow: 0 2px 0 #581c87; }
+    .c-btn.gold {
+      background: linear-gradient(180deg, #facc15 0%, #d97706 100%);
+      box-shadow: 0 5px 0 #78350f, 0 8px 18px rgba(15, 23, 42, 0.2);
+    }
+    .c-btn.sm {
+      padding: 8px 14px;
+      font-size: 0.86rem;
+    }
+
+    .wood-sign {
+      background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+      border: 4px solid #fef3c7;
+      border-radius: 26px;
+      padding: 14px 26px;
+      box-shadow: 0 7px 0 #78350f, 0 12px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    .cartoon-panel {
+      background: rgba(255, 255, 255, 0.96);
+      border: 4px solid #ffffff;
+      border-radius: 26px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .nana-body-anim { animation: nanaBob 1.3s ease-in-out infinite; }
+    .nana-arm-wave { transform-origin: 42px 104px; animation: waveHand 0.9s ease-in-out infinite; }
+
+    /* Arena & Interactive Map Nodes */
+    .world-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 330px;
+      max-height: 520px;
+      border-radius: 26px;
+      border: 5px solid #ffffff;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.22);
+      overflow: hidden;
+      background: #86efac;
+    }
+
+    .player-token {
+      position: absolute;
+      width: 56px;
+      height: 64px;
+      transform: translate(-50%, -76%);
+      z-index: 25;
+      transition: left 0.07s linear, top 0.07s linear;
+      pointer-events: none;
+    }
+
+    .player-tag {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 8px;
+      border-radius: 9999px;
+      border: 1.5px solid #ffffff;
+      white-space: nowrap;
+    }
+
+    .map-pos-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 14;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    .map-pos-node:hover { transform: translate(-50%, -55%) scale(1.06); }
+
+    .pos-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 9999px;
+      border: 4px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: 900;
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.25);
+      position: relative;
+    }
+    .pos-circle.active-pos {
+      background: linear-gradient(180deg, #facc15, #ea580c);
+      color: #ffffff;
+    }
+    .pos-circle.active-pos::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 9999px;
+      border: 3px solid #fef08a;
+      animation: pulseRing 1.5s infinite;
+    }
+    .pos-circle.done-pos {
+      background: linear-gradient(180deg, #4ade80, #16a34a);
+      color: #ffffff;
+    }
+    .pos-pill {
+      margin-top: 4px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      border: 1.5px solid #ffffff;
+      white-space: nowrap;
+    }
+
+    .spot-marker {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 16;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    .spot-bubble {
+      padding: 5px 10px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid #f59e0b;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .spot-marker.near .spot-bubble {
+      border-color: #22c55e;
+      background: #fef9c3;
+      transform: scale(1.15);
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.35);
+    }
+    .spot-marker.done .spot-bubble {
+      border-color: #16a34a;
+      background: #dcfce7;
+    }
+    .spot-label {
+      margin-top: 3px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    /* Game 2 Puzzle */
+    .puz-grid {
+      display: grid;
+      gap: 4px;
+      background: #fef3c7;
+      border: 3px dashed #d97706;
+      border-radius: 16px;
+      padding: 6px;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+    }
+    .puz-grid.complete {
+      border: 4px solid #22c55e;
+      gap: 0;
+      padding: 0;
+      animation: celebrateGlow 1.5s infinite;
+    }
+    .puz-slot {
+      background: rgba(255, 255, 255, 0.75);
+      border: 2px dashed #fbbf24;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      min-height: 54px;
+    }
+    .puz-slot.filled {
+      border: none;
+      border-radius: 0;
+    }
+    .puz-slot.hint-target {
+      border-color: #2563eb;
+      background: #dbeafe;
+    }
+    .puz-piece {
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      border: 3px solid #cbd5e1;
+      overflow: hidden;
+      cursor: pointer;
+      background: #ffffff;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .puz-piece:hover { transform: scale(1.04); border-color: #f97316; }
+    .puz-piece.picked {
+      border-color: #ea580c;
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.35);
+      transform: scale(1.06);
+    }
+
+    /* Game 4 Interactive Scene */
+    .g4-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 330px;
+      max-height: 500px;
+      border-radius: 26px;
+      border: 5px solid #ffffff;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.22);
+      overflow: hidden;
+      background: #e0f2fe;
+    }
+    .g4-item-chip {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 16;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .g4-item-chip:hover { transform: translate(-50%, -55%) scale(1.08); }
+    .g4-item-chip.picked {
+      transform: translate(-50%, -57%) scale(1.14);
+      filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.85));
+    }
+    .g4-item-chip.placed {
+      cursor: default;
+      filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.65));
+    }
+    .g4-drop-zone {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+      padding: 6px 10px;
+      border-radius: 14px;
+      border: 3px dashed #0284c7;
+      background: rgba(224, 242, 254, 0.9);
+      color: #0c4a6e;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .g4-drop-zone.ready-zone {
+      border-style: solid;
+      border-color: #ea580c;
+      background: #fef08a;
+      color: #7c2d12;
+      transform: translate(-50%, -54%) scale(1.08);
+      box-shadow: 0 0 0 5px rgba(249, 115, 22, 0.3);
+    }
+    .g4-drop-zone.done-zone {
+      border-style: solid;
+      border-color: #16a34a;
+      background: rgba(220, 252, 231, 0.94);
+      color: #14532d;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border: 5px solid #38bdf8;
+      border-radius: 28px;
+      padding: 22px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.22s ease-out;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 15px;
+      margin-top: 8px;
+      border-radius: 16px;
+      border: 3px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .choice-btn:hover { border-color: #3b82f6; background: #eff6ff; }
+    .choice-btn.right { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .choice-btn.wrong { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+
+    @media print {
+      body { background: #ffffff !important; }
+      .no-print { display: none !important; }
+      #screen-certificate { display: block !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       1. INTRO ANIMATION WITH NANA THE RABBIT GUIDE
+       ======================================================================= -->
+  <section id="screen-intro" class="screen active justify-between">
+    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="introSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0284c7" />
+          <stop offset="55%" stop-color="#7dd3fc" />
+          <stop offset="100%" stop-color="#fef9c3" />
+        </linearGradient>
+        <radialGradient id="introSun" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fef08a" />
+          <stop offset="60%" stop-color="#facc15" stop-opacity="0.8" />
+          <stop offset="100%" stop-color="#facc15" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="introHillBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ade80" />
+          <stop offset="100%" stop-color="#16a34a" />
+        </linearGradient>
+        <linearGradient id="introHillFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#86efac" />
+          <stop offset="100%" stop-color="#22c55e" />
+        </linearGradient>
+      </defs>
+
+      <rect width="1200" height="700" fill="url(#introSky)" />
+
+      <g fill="#ffffff">
+        <polygon points="160,72 164,84 176,88 164,92 160,104 156,92 144,88 156,84" style="animation: starTwinkle 2.2s infinite;" />
+        <polygon points="440,52 443,61 452,64 443,67 440,76 437,67 428,64 437,61" style="animation: starTwinkle 1.8s 0.4s infinite;" />
+        <polygon points="790,68 794,80 806,84 794,88 790,100 786,88 774,84 786,80" style="animation: starTwinkle 2.5s 0.9s infinite;" />
+      </g>
+
+      <g style="animation: sunRise 2.2s ease-out forwards;">
+        <circle cx="965" cy="200" r="140" fill="url(#introSun)" />
+        <circle cx="965" cy="200" r="60" fill="#fde047" stroke="#fef9c3" stroke-width="6" />
+      </g>
+
+      <g fill="#ffffff" opacity="0.92" style="animation: cloudDrift 28s linear infinite;">
+        <ellipse cx="140" cy="118" rx="56" ry="25" />
+        <ellipse cx="178" cy="108" rx="44" ry="29" />
+        <ellipse cx="216" cy="120" rx="48" ry="23" />
+      </g>
+      <g fill="#ffffff" opacity="0.85" style="animation: cloudDrift 36s 7s linear infinite;">
+        <ellipse cx="90" cy="180" rx="46" ry="19" />
+        <ellipse cx="126" cy="172" rx="36" ry="23" />
+        <ellipse cx="158" cy="182" rx="40" ry="18" />
+      </g>
+
+      <g style="animation: birdFly 16s linear infinite;">
+        <path d="M 0,10 Q 12,-4 24,10 Q 36,-4 48,10" fill="none" stroke="#1e3a8a" stroke-width="3.5" stroke-linecap="round" />
+        <path d="M 55,24 Q 65,12 75,24 Q 85,12 95,24" fill="none" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round" />
+      </g>
+
+      <path d="M -40,485 Q 250,335 560,480 Q 870,320 1240,490 L 1240,700 L -40,700 Z" fill="url(#introHillBack)" />
+      <path d="M -40,520 Q 350,435 740,515 Q 1000,465 1250,530 L 1250,700 L -40,700 Z" fill="url(#introHillFront)" />
+
+      <!-- Winding path -->
+      <path d="M 560,700 C 540,620 650,590 610,525 C 580,480 480,475 495,440" fill="none" stroke="#fef3c7" stroke-width="62" stroke-linecap="round" />
+      <path d="M 560,700 C 540,620 650,590 610,525 C 580,480 480,475 495,440" fill="none" stroke="#f59e0b" stroke-width="48" stroke-linecap="round" />
+      <path d="M 560,700 C 540,620 650,590 610,525 C 580,480 480,475 495,440" fill="none" stroke="#fffbeb" stroke-width="4" stroke-dasharray="14 14" stroke-linecap="round" />
+
+      <!-- School -->
+      <g transform="translate(150, 325)">
+        <rect x="20" y="65" width="185" height="102" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="4" />
+        <polygon points="8,68 112,12 216,68" fill="#ef4444" stroke="#991b1b" stroke-width="4" stroke-linejoin="round" />
+        <rect x="64" y="45" width="96" height="23" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="3" />
+        <text x="112" y="61" text-anchor="middle" font-size="12" font-weight="900" fill="#92400e">SEKOLAH</text>
+        <rect x="95" y="112" width="35" height="55" rx="4" fill="#92400e" />
+        <rect x="42" y="88" width="32" height="32" rx="5" fill="#7dd3fc" stroke="#0284c7" stroke-width="3" />
+        <rect x="150" y="88" width="32" height="32" rx="5" fill="#7dd3fc" stroke="#0284c7" stroke-width="3" />
+      </g>
+
+      <!-- House -->
+      <g transform="translate(825, 355)">
+        <rect x="20" y="55" width="132" height="88" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="4" />
+        <polygon points="10,58 86,12 162,58" fill="#3b82f6" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round" />
+        <rect x="44" y="90" width="28" height="53" rx="4" fill="#78350f" />
+        <rect x="94" y="80" width="34" height="30" rx="5" fill="#bae6fd" stroke="#0284c7" stroke-width="3" />
+      </g>
+
+      <!-- Swaying Trees -->
+      <g style="transform-origin: 95px 510px; animation: treeSway 3.5s ease-in-out infinite;">
+        <rect x="85" y="445" width="20" height="65" rx="6" fill="#78350f" />
+        <circle cx="95" cy="425" r="42" fill="#16a34a" />
+        <circle cx="72" cy="438" r="30" fill="#22c55e" />
+        <circle cx="118" cy="438" r="30" fill="#22c55e" />
+      </g>
+      <g style="transform-origin: 1055px 525px; animation: treeSway 4s 0.6s ease-in-out infinite;">
+        <rect x="1045" y="460" width="22" height="65" rx="6" fill="#78350f" />
+        <circle cx="1056" cy="435" r="46" fill="#15803d" />
+        <circle cx="1032" cy="450" r="32" fill="#22c55e" />
+        <circle cx="1080" cy="450" r="32" fill="#4ade80" />
+      </g>
+    </svg>
+
+    <button type="button" onclick="goToScreen('screen-home')" class="c-btn gold sm absolute top-4 right-4 z-30">
+      LEWATI ⏭
+    </button>
+
+    <div id="intro-title-banner" class="relative z-20 mx-auto mt-12 px-4 text-center opacity-0 scale-90 transition-all duration-700">
+      <div class="wood-sign inline-block">
+        <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold text-white drop-shadow">
+          🌟 PETUALANGAN ANAK TERTIB 🌟
+        </h1>
+        <p class="text-amber-100 font-bold text-sm sm:text-base mt-1">
+          Pendidikan Pancasila Kelas IV SD • Fase B
+        </p>
+      </div>
+    </div>
+
+    <div class="relative z-20 max-w-4xl w-full mx-auto px-4 pb-7 pt-3 flex flex-col sm:flex-row items-center sm:items-end justify-center gap-4">
+      <div id="nana-intro-svg" class="w-36 h-44 sm:w-40 sm:h-48 shrink-0" style="animation: nanaWalkIn 1.4s ease-out forwards;"></div>
+
+      <div class="cartoon-panel p-4 sm:p-5 max-w-xl w-full border-sky-500">
+        <span class="inline-block bg-sky-600 text-white text-xs sm:text-sm font-extrabold px-3.5 py-1 rounded-full mb-2">
+          🐰 Nana • Pemandu Petualangan
+        </span>
+        <p id="intro-speech" class="text-slate-800 font-bold text-base sm:text-lg leading-relaxed min-h-[72px]"></p>
+        <div id="intro-continue-wrap" class="mt-3 text-right hidden">
+          <button type="button" onclick="goToScreen('screen-home')" class="c-btn">
+            MASUK KE BERANDA ▶
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       2. HOME SCREEN (PLAYER NAME + 5 CUTE ANIMAL CHARACTERS)
+       ======================================================================= -->
+  <section id="screen-home" class="screen items-center justify-center px-4 py-7">
+    <div class="max-w-5xl w-full mx-auto flex flex-col items-center gap-4 relative z-10">
+      <div class="wood-sign text-center w-full max-w-2xl">
+        <h1 class="text-2xl sm:text-4xl font-bold text-white drop-shadow">PETUALANGAN ANAK TERTIB</h1>
+        <p class="text-amber-100 font-bold text-sm sm:text-base">Pendidikan Pancasila Kelas IV SD – Fase B</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 w-full">
+        <div class="lg:col-span-4 cartoon-panel p-5 flex flex-col items-center justify-center text-center bg-gradient-to-b from-sky-100 to-white">
+          <div id="nana-home-svg" class="w-32 h-40" style="animation: floatSlow 3s ease-in-out infinite;"></div>
+          <h3 class="text-xl font-bold text-sky-800 mt-1">Halo, Sahabat Nana!</h3>
+          <p class="mt-2 bg-amber-100 border-2 border-dashed border-amber-400 text-amber-900 font-bold text-sm p-3 rounded-2xl">
+            “Isi namamu dulu, lalu pilih karakter hewan lucu favoritmu untuk menemani Nana berpetualang!”
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 cartoon-panel p-5 sm:p-6">
+          <div id="home-validation-msg" class="hidden mb-4 bg-red-50 border-2 border-red-400 text-red-700 font-extrabold text-sm px-4 py-2.5 rounded-2xl items-center gap-2">
+            <span>⚠️</span>
+            <span id="home-validation-text">Yuk, isi nama kamu terlebih dahulu!</span>
+          </div>
+
+          <div class="mb-5">
+            <label for="input-player-name" class="block font-extrabold text-slate-800 text-base mb-1.5">
+              1. Nama Lengkap Pemain:
+            </label>
+            <input
+              type="text"
+              id="input-player-name"
+              maxlength="32"
+              placeholder="Ketik namamu di sini..."
+              class="w-full px-4 py-3 rounded-2xl border-3 border-sky-300 bg-slate-50 focus:bg-white focus:border-blue-600 outline-none font-bold text-base text-slate-800"
+            />
+          </div>
+
+          <div>
+            <label class="block font-extrabold text-slate-800 text-base">
+              2. Pilih Karakter Hewan Lucumu:
+            </label>
+            <div id="animal-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mt-2.5"></div>
+          </div>
+
+          <div class="mt-6">
+            <button type="button" onclick="submitHomeSelection()" class="c-btn w-full text-lg py-3.5">
+              🚀 MULAI PETUALANGAN
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       3. CP & TP PAGE
+       ======================================================================= -->
+  <section id="screen-cptp" class="screen items-center px-4 py-6">
+    <div class="max-w-5xl w-full mx-auto flex flex-col gap-4 relative z-10">
+      <div class="bg-gradient-to-b from-blue-600 to-blue-700 text-white border-4 border-white rounded-3xl p-4 text-center shadow-lg">
+        <h2 class="text-xl sm:text-3xl font-bold">🎯 Capaian & Tujuan Pembelajaran</h2>
+        <p class="text-blue-100 font-bold text-sm mt-1">
+          Pendidikan Pancasila Kelas IV SD (Fase B) • Halo, <span class="player-name-out text-yellow-200">Petualang</span>!
+        </p>
+      </div>
+
+      <div class="bg-gradient-to-br from-amber-100 to-yellow-200 border-4 border-amber-400 rounded-3xl p-5 shadow">
+        <h3 class="text-lg font-bold text-amber-900 mb-1.5">📘 Capaian Pembelajaran (CP)</h3>
+        <p class="font-bold text-amber-950 leading-relaxed text-sm sm:text-base">
+          “Mengidentifikasi dan melaksanakan aturan di sekolah dan lingkungan tempat tinggal; mengidentifikasi dan menerapkan hak yang didapat dan kewajiban sebagai anggota keluarga dan sebagai warga sekolah.”
+        </p>
+      </div>
+
+      <div class="cartoon-panel p-5">
+        <h3 class="text-lg font-bold text-blue-900 mb-3">🌟 Tujuan Pembelajaran (TP)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3.5 flex gap-3 items-start">
+            <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center shrink-0">1</span>
+            <p class="font-bold text-sm text-slate-800">Peserta didik mampu mengidentifikasi aturan yang berlaku di lingkungan sekolah, rumah, dan tempat tinggal.</p>
+          </div>
+          <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3.5 flex gap-3 items-start">
+            <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center shrink-0">2</span>
+            <p class="font-bold text-sm text-slate-800">Peserta didik mampu menentukan tindakan yang sesuai dengan aturan dalam kehidupan sehari-hari.</p>
+          </div>
+          <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3.5 flex gap-3 items-start">
+            <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center shrink-0">3</span>
+            <p class="font-bold text-sm text-slate-800">Peserta didik mampu mengidentifikasi hak dan kewajiban sebagai anggota keluarga dan warga sekolah.</p>
+          </div>
+          <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3.5 flex gap-3 items-start">
+            <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center shrink-0">4</span>
+            <p class="font-bold text-sm text-slate-800">Peserta didik mampu menunjukkan perilaku disiplin dan bertanggung jawab melalui simulasi kehidupan sehari-hari.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between gap-3 pt-1">
+        <button type="button" onclick="goToScreen('screen-home')" class="c-btn blue">◀ KEMBALI</button>
+        <button type="button" onclick="goToScreen('screen-materi')" class="c-btn">LANJUT KE MATERI ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       4. MATERI PAGE
+       ======================================================================= -->
+  <section id="screen-materi" class="screen items-center px-4 py-6">
+    <div class="max-w-5xl w-full mx-auto flex flex-col gap-4 relative z-10">
+      <div class="bg-gradient-to-b from-blue-600 to-blue-700 text-white border-4 border-white rounded-3xl p-4 text-center shadow-lg">
+        <h2 class="text-xl sm:text-3xl font-bold">📚 Ringkasan Materi Petualangan</h2>
+        <p class="text-blue-100 font-bold text-sm mt-1">Bekal aturan, hak, kewajiban, manfaat, dan akibat sebelum menjelajah!</p>
+      </div>
+
+      <div class="bg-blue-50 border-3 border-blue-300 rounded-3xl p-4 cartoon-panel">
+        <h3 class="font-bold text-blue-900 text-base">📜 1. Pengertian Aturan</h3>
+        <p class="font-bold text-slate-700 text-sm mt-1">
+          Aturan adalah ketentuan yang dibuat untuk mengatur perilaku agar kehidupan berjalan tertib, aman, nyaman, dan teratur.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div class="cartoon-panel p-4 border-orange-300">
+          <h3 class="font-bold text-orange-800 text-base">🏠 2. Aturan di Rumah</h3>
+          <ul class="mt-2 space-y-1.5 text-sm font-bold text-slate-700 list-disc pl-4">
+            <li>Merapikan tempat tidur.</li>
+            <li>Menyimpan mainan setelah digunakan.</li>
+            <li>Membantu orang tua sesuai kemampuan.</li>
+            <li>Meminta izin ketika hendak pergi.</li>
+            <li>Menjaga kebersihan rumah.</li>
+          </ul>
+        </div>
+
+        <div class="cartoon-panel p-4 border-sky-300">
+          <h3 class="font-bold text-sky-800 text-base">🏫 3. Aturan di Sekolah</h3>
+          <ul class="mt-2 space-y-1.5 text-sm font-bold text-slate-700 list-disc pl-4">
+            <li>Datang tepat waktu.</li>
+            <li>Menggunakan seragam sesuai ketentuan.</li>
+            <li>Mendengarkan guru & tidak mengganggu teman.</li>
+            <li>Membuang sampah pada tempatnya.</li>
+            <li>Melaksanakan piket kelas.</li>
+          </ul>
+        </div>
+
+        <div class="cartoon-panel p-4 border-emerald-300">
+          <h3 class="font-bold text-emerald-800 text-base">🌳 4. Aturan di Masyarakat</h3>
+          <ul class="mt-2 space-y-1.5 text-sm font-bold text-slate-700 list-disc pl-4">
+            <li>Menjaga kebersihan lingkungan.</li>
+            <li>Tidak merusak fasilitas umum.</li>
+            <li>Menghormati tetangga.</li>
+            <li>Menjaga tanaman & ketertiban lingkungan.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cartoon-panel p-4 border-purple-300">
+        <h3 class="font-bold text-purple-900 text-base">⚖️ 5. Hak dan Kewajiban</h3>
+        <p class="font-bold text-sm text-slate-700 mt-1">
+          <strong>Hak</strong> adalah sesuatu yang seharusnya diterima seseorang. <strong>Kewajiban</strong> adalah sesuatu yang harus dilaksanakan dengan penuh tanggung jawab.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2.5 text-sm font-bold">
+          <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3 text-purple-950">
+            🏠 <strong>Di Rumah:</strong> Hak mendapat kasih sayang & tempat tinggal nyaman; Kewajiban merapikan kamar & membantu orang tua.
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 text-emerald-950">
+            🏫 <strong>Di Sekolah:</strong> Hak mendapat ilmu dari guru & fasilitas kelas; Kewajiban mematuhi tata tertib & menjaga kebersihan kelas.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="bg-emerald-50 border-3 border-emerald-400 rounded-3xl p-4 cartoon-panel">
+          <h3 class="font-bold text-emerald-800 text-base">😊 6. Manfaat Mematuhi Aturan</h3>
+          <ul class="mt-2 space-y-1 text-sm font-bold text-emerald-950 list-disc pl-4">
+            <li>Kehidupan menjadi tertib, bersih, dan nyaman.</li>
+            <li>Hubungan dengan orang lain menjadi baik.</li>
+            <li>Melatih kedisiplinan dan tanggung jawab.</li>
+          </ul>
+        </div>
+        <div class="bg-rose-50 border-3 border-rose-300 rounded-3xl p-4 cartoon-panel">
+          <h3 class="font-bold text-rose-800 text-base">😟 7. Akibat Tidak Mematuhi Aturan</h3>
+          <ul class="mt-2 space-y-1 text-sm font-bold text-rose-950 list-disc pl-4">
+            <li>Lingkungan berantakan & kegiatan belajar terganggu.</li>
+            <li>Orang lain tidak nyaman & fasilitas umum rusak.</li>
+            <li>Dapat menimbulkan perselisihan.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between gap-3 pt-1">
+        <button type="button" onclick="goToScreen('screen-cptp')" class="c-btn blue">◀ KEMBALI</button>
+        <button type="button" onclick="goToScreen('screen-guide')" class="c-btn">LANJUT KE PETUNJUK PEMAIN ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       5. PETUNJUK PAGE
+       ======================================================================= -->
+  <section id="screen-guide" class="screen items-center px-4 py-6">
+    <div class="max-w-5xl w-full mx-auto flex flex-col gap-4 relative z-10">
+      <div class="bg-gradient-to-b from-blue-600 to-blue-700 text-white border-4 border-white rounded-3xl p-4 text-center shadow-lg">
+        <h2 class="text-xl sm:text-3xl font-bold">🧭 Petunjuk Bermain Petualangan</h2>
+        <p class="text-blue-100 font-bold text-sm mt-1">Simak arahan Nana sebelum memulai empat permainan seru!</p>
+      </div>
+
+      <div class="cartoon-panel p-4 flex flex-col sm:flex-row items-center gap-4 bg-gradient-to-r from-sky-50 to-white">
+        <div id="nana-guide-svg" class="w-24 h-28 shrink-0"></div>
+        <div>
+          <span class="inline-block bg-sky-600 text-white text-xs font-extrabold px-3 py-1 rounded-full mb-1">🐰 Nana • Pemandu</span>
+          <p class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed">
+            “Hai <span class="player-name-out text-blue-700">Teman</span>! Kamu akan mengikuti <strong>empat permainan</strong> seru tanpa batas waktu. Bintangmu dimulai dari <strong>0 ⭐</strong> dan akan bertambah setiap kamu menyelesaikan level & tantangan!”
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="cartoon-panel p-3.5 flex items-center gap-3 text-sm font-bold">
+          <span class="w-8 h-8 rounded-full bg-orange-600 text-white font-black flex items-center justify-center shrink-0">1</span>
+          <span>Kendalikan karakter hewan lucu yang sudah kamu pilih di beranda.</span>
+        </div>
+        <div class="cartoon-panel p-3.5 flex items-center gap-3 text-sm font-bold">
+          <span class="w-8 h-8 rounded-full bg-orange-600 text-white font-black flex items-center justify-center shrink-0">2</span>
+          <span>Gunakan tombol arah di layar atau tombol panah keyboard (WASD / Panah).</span>
+        </div>
+        <div class="cartoon-panel p-3.5 flex items-center gap-3 text-sm font-bold">
+          <span class="w-8 h-8 rounded-full bg-orange-600 text-white font-black flex items-center justify-center shrink-0">3</span>
+          <span>Jelajahi peta dan pos permainan untuk menemukan objek & tantangan.</span>
+        </div>
+        <div class="cartoon-panel p-3.5 flex items-center gap-3 text-sm font-bold">
+          <span class="w-8 h-8 rounded-full bg-orange-600 text-white font-black flex items-center justify-center shrink-0">4</span>
+          <span>Amati situasi, bedakan hak & kewajiban, serta tentukan tindakan tepat.</span>
+        </div>
+        <div class="cartoon-panel p-3.5 flex items-center gap-3 text-sm font-bold">
+          <span class="w-8 h-8 rounded-full bg-orange-600 text-white font-black flex items-center justify-center shrink-0">5</span>
+          <span>Jawaban & tindakan benar menambah <strong>+10 poin</strong> dan <strong>+1 bintang</strong>!</span>
+        </div>
+        <div class="cartoon-panel p-3.5 flex items-center gap-3 text-sm font-bold">
+          <span class="w-8 h-8 rounded-full bg-orange-600 text-white font-black flex items-center justify-center shrink-0">6</span>
+          <span>Setelah melihat <strong>Pohon Bintang</strong>, kamu bisa membuka & mencetak <strong>Piagam</strong>.</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between gap-3 pt-1">
+        <button type="button" onclick="goToScreen('screen-materi')" class="c-btn blue">◀ KEMBALI</button>
+        <button type="button" onclick="enterMapScreen()" class="c-btn green">🗺️ MASUK KE PETA PETUALANGAN ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SHARED TOP HUD HELPER
+       ======================================================================= -->
+  <template id="hud-template">
+    <div class="bg-gradient-to-b from-blue-700 to-blue-800 text-white border-b-4 border-sky-300 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-50 shadow">
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" class="hud-map-btn c-btn blue sm">🗺️ Peta</button>
+        <span class="bg-white/15 border-2 border-white/40 rounded-full px-3 py-1 text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+          <span class="hud-animal-emoji">🐵</span>
+          <span class="player-name-out">Pemain</span>
+        </span>
+        <span class="hud-extra-badge bg-sky-900/60 border-2 border-sky-300/60 rounded-full px-3 py-1 text-xs sm:text-sm font-extrabold hidden"></span>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="bg-gradient-to-b from-yellow-200 to-amber-400 text-amber-950 border-2 border-white rounded-full px-3 py-1 text-xs sm:text-sm font-black">
+          🏆 Skor: <span class="hud-score-val">0</span>
+        </span>
+        <span class="bg-gradient-to-b from-yellow-200 to-amber-400 text-amber-950 border-2 border-white rounded-full px-3 py-1 text-xs sm:text-sm font-black">
+          ⭐ Bintang: <span class="hud-stars-val">0</span>
+        </span>
+      </div>
+    </div>
+  </template>
+
+  <!-- =======================================================================
+       6. MAIN ADVENTURE MAP (#screen-map)
+       ======================================================================= -->
+  <section id="screen-map" class="screen">
+    <div class="hud-slot"></div>
+
+    <div class="max-w-5xl w-full mx-auto px-3 sm:px-4 py-3 flex flex-col gap-3">
+      <div class="cartoon-panel p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1 min-w-[230px]">
+          <div id="nana-map-svg" class="w-14 h-16 shrink-0"></div>
+          <div>
+            <span class="inline-block bg-sky-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1">🐰 Nana • Peta Dunia</span>
+            <p id="map-guide-text" class="font-bold text-xs sm:text-sm text-slate-800">
+              Gerakkan karaktermu menuju pos permainan pada peta (atau ketuk langsung posnya) lalu tekan <strong>MASUK</strong>!
+            </p>
+          </div>
+        </div>
+        <div id="map-enter-action"></div>
+      </div>
+
+      <div id="map-world-box" class="world-box">
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 560" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="mGrass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#86efac" />
+              <stop offset="100%" stop-color="#4ade80" />
+            </linearGradient>
+          </defs>
+          <rect width="1000" height="560" fill="url(#mGrass)" />
+
+          <!-- River & Bridge -->
+          <path d="M 0,435 Q 260,375 460,450 T 1000,415 L 1000,560 L 0,560 Z" fill="#38bdf8" />
+          <path d="M 0,460 Q 260,400 460,475 T 1000,440" fill="none" stroke="#bae6fd" stroke-width="6" />
+          <rect x="435" y="400" width="70" height="82" rx="8" fill="#b45309" stroke="#78350f" stroke-width="4" />
+
+          <!-- Winding Trail -->
+          <path d="M 140,260 C 240,140 360,150 470,250 C 570,340 690,170 850,240" fill="none" stroke="#fef3c7" stroke-width="56" stroke-linecap="round" />
+          <path d="M 140,260 C 240,140 360,150 470,250 C 570,340 690,170 850,240" fill="none" stroke="#f59e0b" stroke-width="42" stroke-linecap="round" />
+          <path d="M 140,260 C 240,140 360,150 470,250 C 570,340 690,170 850,240" fill="none" stroke="#fffbeb" stroke-width="3" stroke-dasharray="12 12" />
+
+          <!-- House Scenery -->
+          <g transform="translate(65, 95)">
+            <rect x="15" y="45" width="110" height="72" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="4" />
+            <polygon points="5,48 70,8 135,48" fill="#3b82f6" stroke="#1d4ed8" stroke-width="4" />
+            <rect x="38" y="75" width="24" height="42" fill="#78350f" />
+          </g>
+
+          <!-- School Scenery -->
+          <g transform="translate(310, 40)">
+            <rect x="15" y="45" width="150" height="80" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="4" />
+            <polygon points="5,48 90,8 175,48" fill="#ef4444" stroke="#991b1b" stroke-width="4" />
+            <text x="90" y="43" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">SEKOLAH</text>
+          </g>
+
+          <!-- Park Scenery -->
+          <g transform="translate(595, 65)">
+            <circle cx="50" cy="45" r="34" fill="#16a34a" />
+            <circle cx="84" cy="52" r="28" fill="#22c55e" />
+            <rect x="62" y="68" width="14" height="36" fill="#78350f" />
+          </g>
+
+          <!-- Star Tree Landmark -->
+          <g transform="translate(815, 75)">
+            <circle cx="65" cy="48" r="42" fill="#eab308" opacity="0.35" />
+            <circle cx="65" cy="48" r="32" fill="#15803d" />
+            <rect x="58" y="74" width="14" height="38" fill="#78350f" />
+            <text x="65" y="54" text-anchor="middle" font-size="22">⭐</text>
+          </g>
+        </svg>
+
+        <div id="map-nodes-container"></div>
+
+        <div id="map-player" class="player-token" style="left: 16%; top: 53%;">
+          <div class="player-tag player-name-out">Pemain</div>
+          <div class="player-animal-svg w-full h-full"></div>
+        </div>
+      </div>
+
+      <div class="cartoon-panel p-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="dpad-slot"></div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="openGame(1)" class="c-btn sm">1️⃣ Game 1</button>
+          <button type="button" onclick="openGame(2)" class="c-btn blue sm">2️⃣ Game 2</button>
+          <button type="button" onclick="openGame(3)" class="c-btn purple sm">3️⃣ Game 3</button>
+          <button type="button" onclick="openGame(4)" class="c-btn green sm">4️⃣ Game 4</button>
+          <button type="button" onclick="goToScreen('screen-startree')" class="c-btn gold sm">🌳 Pohon Bintang</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       7. GAME 1 – SIMULASI DUNIA ANAK TERTIB
+       ======================================================================= -->
+  <section id="screen-game1" class="screen">
+    <div class="hud-slot"></div>
+
+    <div class="max-w-5xl w-full mx-auto px-3 sm:px-4 py-3 flex flex-col gap-3">
+      <div class="cartoon-panel p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1 min-w-[230px]">
+          <div id="nana-g1-svg" class="w-14 h-16 shrink-0"></div>
+          <div>
+            <span class="inline-block bg-orange-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1">
+              🐰 Nana • <span id="g1-level-label">Level 1: Rumah</span> (<span id="g1-done-count">0/3</span>)
+            </span>
+            <p class="font-bold text-xs sm:text-sm text-slate-800">
+              Dekati benda yang perlu ditertibkan, jawab alasan Hak/Kewajiban, lalu terapkan aksinya!
+            </p>
+          </div>
+        </div>
+        <div id="g1-action-slot"></div>
+      </div>
+
+      <div id="g1-world-box" class="world-box">
+        <div id="g1-bg-slot" class="absolute inset-0 w-full h-full pointer-events-none"></div>
+        <div id="g1-spots-slot"></div>
+        <div id="g1-player" class="player-token" style="left: 50%; top: 78%;">
+          <div class="player-tag player-name-out">Pemain</div>
+          <div class="player-animal-svg w-full h-full"></div>
+        </div>
+      </div>
+
+      <div class="cartoon-panel p-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="dpad-slot"></div>
+        <div id="g1-level-tabs" class="flex gap-2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       8. GAME 2 – ART PUZZLE ANAK TERTIB (6, 9, 12 PIECES)
+       ======================================================================= -->
+  <section id="screen-game2" class="screen">
+    <div class="hud-slot"></div>
+
+    <div class="max-w-5xl w-full mx-auto px-3 sm:px-4 py-3 flex flex-col gap-3">
+      <div class="cartoon-panel p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1 min-w-[230px]">
+          <div id="nana-g2-svg" class="w-14 h-16 shrink-0"></div>
+          <div>
+            <span class="inline-block bg-sky-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1">
+              🐰 Nana • <span id="g2-level-label">Level 1: Rumah (6 Potongan)</span>
+            </span>
+            <p id="g2-guide-msg" class="font-bold text-xs sm:text-sm text-slate-800">
+              Ketuk potongan puzzle di sebelah kanan, lalu ketuk kotak papan yang sesuai (atau seret)!
+            </p>
+          </div>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button type="button" onclick="toggleG2Preview()" class="c-btn blue sm">👁️ Intip Gambar</button>
+          <span id="g2-lvl-buttons" class="flex gap-1.5"></span>
+        </div>
+      </div>
+
+      <div id="g2-preview-box" class="hidden cartoon-panel p-3 text-center">
+        <p class="text-xs font-extrabold text-sky-800 mb-2">Contoh Gambar Utuh:</p>
+        <div id="g2-preview-art" class="max-w-[280px] mx-auto rounded-xl overflow-hidden border-2 border-sky-300"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+        <div class="md:col-span-7 cartoon-panel p-4 border-amber-400">
+          <div class="flex justify-between items-center mb-2">
+            <strong class="text-amber-900 font-bold">🖼️ Papan Susun Puzzle</strong>
+            <span id="g2-progress-text" class="text-xs sm:text-sm font-black text-emerald-700">0 / 6 Terpasang</span>
+          </div>
+          <div id="g2-board" class="puz-grid"></div>
+        </div>
+
+        <div class="md:col-span-5 cartoon-panel p-4 border-sky-400">
+          <strong class="text-sky-900 font-bold">🧩 Potongan Gambar</strong>
+          <p class="text-xs font-bold text-slate-600 mt-0.5">Pilih potongan lalu pasangkan ke papan.</p>
+          <div id="g2-tray" class="grid grid-cols-3 gap-2.5 mt-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       9. GAME 3 – PETUALANGAN JALAN TERTIB
+       ======================================================================= -->
+  <section id="screen-game3" class="screen">
+    <div class="hud-slot"></div>
+
+    <div class="max-w-5xl w-full mx-auto px-3 sm:px-4 py-3 flex flex-col gap-3">
+      <div class="cartoon-panel p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1 min-w-[230px]">
+          <div id="nana-g3-svg" class="w-14 h-16 shrink-0"></div>
+          <div>
+            <span class="inline-block bg-purple-700 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1">
+              🐰 Nana • <span id="g3-level-label">Level 1: Sekolah & Sekitarnya</span> • Tidak Tertib: <span id="g3-bad-count">0/3</span>
+            </span>
+            <p class="font-bold text-xs sm:text-sm text-slate-800">
+              Jelajahi jalur bercabang dan temukan <strong>3 perilaku tidak tertib</strong> tanpa terkecoh perilaku yang sudah tertib!
+            </p>
+          </div>
+        </div>
+        <div id="g3-action-slot"></div>
+      </div>
+
+      <div id="g3-world-box" class="world-box">
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 560" preserveAspectRatio="none">
+          <rect width="1000" height="560" fill="#bbf7d0" />
+          <path d="M 110,120 Q 280,100 340,260 T 640,260 Q 780,260 880,130" fill="none" stroke="#fef3c7" stroke-width="50" stroke-linecap="round" />
+          <path d="M 110,120 Q 280,100 340,260 T 640,260 Q 780,260 880,130" fill="none" stroke="#f59e0b" stroke-width="36" stroke-linecap="round" />
+          <path d="M 340,260 Q 240,420 140,450" fill="none" stroke="#f59e0b" stroke-width="34" stroke-linecap="round" />
+          <path d="M 640,260 Q 730,410 860,450" fill="none" stroke="#f59e0b" stroke-width="34" stroke-linecap="round" />
+          <path d="M 490,110 L 490,460" fill="none" stroke="#f59e0b" stroke-width="32" stroke-linecap="round" />
+
+          <g transform="translate(40, 42)">
+            <rect x="0" y="25" width="110" height="62" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="3" />
+            <polygon points="-6,27 55,0 116,27" fill="#3b82f6" />
+            <text x="55" y="60" text-anchor="middle" font-size="11" font-weight="900" fill="#7c2d12">RUMAHKU</text>
+          </g>
+          <g transform="translate(820, 42)">
+            <rect x="0" y="25" width="120" height="62" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="3" />
+            <polygon points="-6,27 60,0 126,27" fill="#a855f7" />
+            <text x="60" y="60" text-anchor="middle" font-size="11" font-weight="900" fill="#831843">RUMAH TEMAN</text>
+          </g>
+          <g transform="translate(425, 32)">
+            <rect x="0" y="25" width="130" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="3" />
+            <polygon points="-6,27 65,0 136,27" fill="#ef4444" />
+            <text x="65" y="60" text-anchor="middle" font-size="11" font-weight="900" fill="#92400e">SEKOLAH</text>
+          </g>
+          <g transform="translate(55, 425)">
+            <circle cx="55" cy="40" r="36" fill="#22c55e" />
+            <rect x="18" y="62" width="76" height="22" rx="8" fill="#fff" stroke="#15803d" stroke-width="2" />
+            <text x="56" y="77" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">TAMAN KOTA</text>
+          </g>
+          <g transform="translate(805, 420)">
+            <rect x="10" y="20" width="115" height="58" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="3" />
+            <text x="67" y="54" text-anchor="middle" font-size="10" font-weight="900" fill="#0369a1">FASILITAS UMUM</text>
+          </g>
+        </svg>
+
+        <div id="g3-spots-slot"></div>
+
+        <div id="g3-player" class="player-token" style="left: 50%; top: 50%;">
+          <div class="player-tag player-name-out">Pemain</div>
+          <div class="player-animal-svg w-full h-full"></div>
+        </div>
+      </div>
+
+      <div class="cartoon-panel p-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="dpad-slot"></div>
+        <div id="g3-level-tabs" class="flex gap-2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       10. GAME 4 – TATA LINGKUNGAN SEKOLAH
+       ======================================================================= -->
+  <section id="screen-game4" class="screen">
+    <div class="hud-slot"></div>
+
+    <div class="max-w-5xl w-full mx-auto px-3 sm:px-4 py-3 flex flex-col gap-3">
+      <div class="cartoon-panel p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1 min-w-[230px]">
+          <div id="nana-g4-svg" class="w-14 h-16 shrink-0"></div>
+          <div>
+            <span class="inline-block bg-emerald-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1">
+              🐰 Nana • <span id="g4-level-label">Level 1: Ruang Kelas</span>
+            </span>
+            <p id="g4-guide-msg" class="font-bold text-xs sm:text-sm text-slate-800">
+              Ketuk atau seret barang yang belum rapi ke tempat tujuannya, lalu jawab kategori, alasan, dan dampaknya!
+            </p>
+          </div>
+        </div>
+        <div id="g4-level-tabs" class="flex gap-2"></div>
+      </div>
+
+      <div id="g4-status-banner" class="cartoon-panel p-3 text-center bg-gradient-to-r from-amber-100 to-sky-100">
+        <strong id="g4-status-text" class="text-sm sm:text-base font-black text-blue-900">📦 Barang Tertata: 0 / 4</strong>
+      </div>
+
+      <div id="g4-stage" class="g4-stage">
+        <div id="g4-bg-slot" class="absolute inset-0 w-full h-full pointer-events-none"></div>
+        <div id="g4-zones-slot"></div>
+        <div id="g4-items-slot"></div>
+        <div id="g4-player" class="player-token" style="left: 50%; top: 84%;">
+          <div class="player-tag player-name-out">Pemain</div>
+          <div class="player-animal-svg w-full h-full"></div>
+        </div>
+      </div>
+
+      <div class="cartoon-panel p-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="dpad-slot"></div>
+        <div id="g4-chips-bar" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       11. POHON BINTANG PAGE
+       ======================================================================= -->
+  <section id="screen-startree" class="screen items-center px-4 py-6">
+    <div class="max-w-5xl w-full mx-auto flex flex-col gap-4 relative z-10">
+      <div class="bg-gradient-to-b from-blue-600 to-blue-700 text-white border-4 border-white rounded-3xl p-4 text-center shadow-lg">
+        <h2 class="text-xl sm:text-3xl font-bold">🌳 Pohon Bintang Anak Tertib</h2>
+        <p class="text-blue-100 font-bold text-sm mt-1">
+          Bintang yang kamu kumpulkan menyala di pohon untuk <span class="player-name-out text-yellow-200">Petualang</span>!
+        </p>
+      </div>
+
+      <div class="cartoon-panel p-5 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-6 text-center">
+          <svg viewBox="0 0 420 380" class="w-full max-w-[380px] mx-auto rounded-2xl border-2 border-emerald-200">
+            <defs>
+              <linearGradient id="stSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#bae6fd" />
+                <stop offset="100%" stop-color="#f0fdf4" />
+              </linearGradient>
+            </defs>
+            <rect width="420" height="380" fill="url(#stSky)" />
+            <circle cx="355" cy="58" r="24" fill="#fde047" />
+            <ellipse cx="210" cy="356" rx="220" ry="28" fill="#4ade80" />
+            <rect x="190" y="215" width="40" height="130" rx="10" fill="#78350f" />
+            <path d="M 205,235 L 155,185 M 215,230 L 265,180" stroke="#78350f" stroke-width="10" stroke-linecap="round" />
+            <circle cx="210" cy="145" r="88" fill="#16a34a" />
+            <circle cx="145" cy="172" r="64" fill="#22c55e" />
+            <circle cx="275" cy="172" r="64" fill="#22c55e" />
+            <circle cx="210" cy="94" r="62" fill="#4ade80" />
+            <g id="startree-stars-group"></g>
+          </svg>
+        </div>
+
+        <div class="md:col-span-6 flex flex-col gap-3.5">
+          <div class="flex items-center gap-3 bg-sky-50 border-2 border-sky-200 rounded-2xl p-3">
+            <div id="nana-tree-svg" class="w-20 h-24 shrink-0"></div>
+            <div>
+              <span class="inline-block bg-sky-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1">🐰 Nana • Selamat!</span>
+              <p id="startree-message" class="font-bold text-sm text-slate-800 leading-relaxed">
+                Hebat! Setiap bintang di pohon ini adalah bukti usahamu belajar aturan, hak, dan kewajiban.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3">
+              <div class="text-[11px] font-extrabold text-amber-800">MEDALI</div>
+              <div id="tree-medal" class="text-sm sm:text-base font-black text-amber-950 mt-1">🥉 Anak Tertib</div>
+            </div>
+            <div class="bg-blue-50 border-2 border-blue-300 rounded-2xl p-3">
+              <div class="text-[11px] font-extrabold text-blue-800">SKOR</div>
+              <div id="tree-score" class="text-lg sm:text-xl font-black text-blue-900 mt-0.5">0</div>
+            </div>
+            <div class="bg-orange-50 border-2 border-orange-300 rounded-2xl p-3">
+              <div class="text-[11px] font-extrabold text-orange-800">BINTANG</div>
+              <div id="tree-stars" class="text-lg sm:text-xl font-black text-orange-700 mt-0.5">0 ⭐</div>
+            </div>
+          </div>
+
+          <div class="bg-amber-50/80 border-2 border-amber-300 rounded-2xl p-3 text-xs sm:text-sm font-bold text-slate-700 space-y-1">
+            <div>📝 <strong>Catatan Rumah:</strong> <span id="tree-log-rumah">Belum diisi</span></div>
+            <div>🏫 <strong>Praktik Sekolah:</strong> <span id="tree-log-sekolah">Belum dikonfirmasi</span></div>
+            <div>🌳 <strong>Catatan Masyarakat:</strong> <span id="tree-log-masyarakat">Belum diisi</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between gap-3 pt-1">
+        <button type="button" onclick="goToScreen('screen-map')" class="c-btn blue">🗺️ KEMBALI KE PETA</button>
+        <button type="button" onclick="goToScreen('screen-certificate')" class="c-btn green">🏅 LANJUT KE PIAGAM ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       12. PRINTABLE CERTIFICATE PAGE
+       ======================================================================= -->
+  <section id="screen-certificate" class="screen items-center px-4 py-6">
+    <div class="max-w-4xl w-full mx-auto flex flex-col gap-4 relative z-10">
+      <div class="bg-gradient-to-b from-amber-50 to-yellow-100 border-8 border-double border-amber-600 rounded-3xl p-6 sm:p-8 text-center shadow-xl">
+        <div class="text-4xl">🏅🌟🏆</div>
+        <h2 class="text-2xl sm:text-4xl font-bold text-amber-900 mt-2 tracking-wide">
+          PIAGAM PENGHARGAAN ANAK TERTIB
+        </h2>
+        <p class="font-bold text-amber-800 text-sm sm:text-base mt-1">
+          Pendidikan Pancasila Kelas IV SD (Fase B)
+        </p>
+
+        <p class="mt-5 font-bold text-slate-600 text-sm">Diberikan dengan bangga kepada:</p>
+        <div id="cert-name" class="text-2xl sm:text-4xl font-black text-blue-700 my-2 px-6 pb-1.5 border-b-4 border-dashed border-amber-400 inline-block">
+          Petualang Cilik
+        </div>
+        <div class="font-extrabold text-teal-800 text-sm sm:text-base">
+          Karakter Pendamping: <span id="cert-animal">🐵 Momo Monyet</span>
+        </div>
+
+        <p class="max-w-xl mx-auto mt-4 font-bold text-slate-700 text-sm sm:text-base leading-relaxed">
+          Atas partisipasi, ketelitian, serta sikap disiplin dan tanggung jawab dalam memahami aturan, hak, dan kewajiban di lingkungan rumah, sekolah, dan masyarakat.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-5">
+          <div class="bg-white border-2 border-amber-400 rounded-2xl p-3">
+            <div class="text-xs font-extrabold text-slate-500">SKOR AKHIR</div>
+            <div id="cert-score" class="text-xl font-black text-blue-700 mt-0.5">0</div>
+          </div>
+          <div class="bg-white border-2 border-amber-400 rounded-2xl p-3">
+            <div class="text-xs font-extrabold text-slate-500">BINTANG TERKUMPUL</div>
+            <div id="cert-stars" class="text-xl font-black text-orange-600 mt-0.5">0 ⭐</div>
+          </div>
+          <div class="bg-white border-2 border-amber-400 rounded-2xl p-3">
+            <div class="text-xs font-extrabold text-slate-500">TANGGAL</div>
+            <div id="cert-date" class="text-sm font-black text-emerald-700 mt-1.5">-</div>
+          </div>
+        </div>
+
+        <div class="bg-white/90 border-2 border-amber-300 rounded-2xl p-3 max-w-xl mx-auto font-bold text-amber-900 text-sm">
+          🐰 <strong>Pesan Nana:</strong> “Teruslah menjadi anak yang tertib, jujur, peduli, dan bertanggung jawab di mana pun kamu berada!”
+        </div>
+      </div>
+
+      <div class="no-print flex flex-wrap justify-between gap-3 pt-1">
+        <button type="button" onclick="goToScreen('screen-startree')" class="c-btn blue">🌳 POHON BINTANG</button>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="window.print()" class="c-btn green">🖨️ CETAK PIAGAM</button>
+          <button type="button" onclick="restartFromHome()" class="c-btn">🔄 ULANGI PETUALANGAN</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       MODAL DIALOG
+       ======================================================================= -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div id="modal-box" class="modal-box"></div>
+  </div>
+
+  <script>
+    /* =======================================================================
+       CHARACTER SVGs: NANA THE RABBIT & 5 CUTE ANIMALS
+       ======================================================================= */
+    function renderNanaSVG(waving = false) {
+      return `
+        <svg viewBox="0 0 160 205" class="w-full h-full">
+          <g class="nana-body-anim">
+            <ellipse cx="80" cy="195" rx="42" ry="8" fill="rgba(0,0,0,0.18)" />
+            <ellipse cx="64" cy="184" rx="14" ry="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <ellipse cx="96" cy="184" rx="14" ry="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <rect x="56" y="144" width="20" height="36" rx="7" fill="#2563eb" />
+            <rect x="84" y="144" width="20" height="36" rx="7" fill="#2563eb" />
+            <rect x="48" y="96" width="64" height="54" rx="18" fill="#fb923c" stroke="#ea580c" stroke-width="2" />
+            <rect x="64" y="98" width="32" height="50" rx="8" fill="#ffffff" />
+            <circle cx="80" cy="114" r="4" fill="#facc15" />
+            <circle cx="80" cy="130" r="4" fill="#facc15" />
+            <g class="${waving ? 'nana-arm-wave' : ''}">
+              <rect x="26" y="94" width="24" height="15" rx="7" transform="rotate(-25 42 104)" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            </g>
+            <rect x="110" y="100" width="16" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <ellipse cx="62" cy="24" rx="10" ry="26" transform="rotate(-10 62 24)" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <ellipse cx="62" cy="25" rx="5" ry="18" transform="rotate(-10 62 25)" fill="#fbcfe8" />
+            <ellipse cx="98" cy="24" rx="10" ry="26" transform="rotate(10 98 24)" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <ellipse cx="98" cy="25" rx="5" ry="18" transform="rotate(10 98 25)" fill="#fbcfe8" />
+            <circle cx="80" cy="64" r="33" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <path d="M 52,44 Q 80,22 108,44 Z" fill="#0284c7" />
+            <rect x="48" y="42" width="68" height="8" rx="4" fill="#facc15" />
+            <circle cx="68" cy="62" r="4.5" fill="#0f172a" />
+            <circle cx="92" cy="62" r="4.5" fill="#0f172a" />
+            <circle cx="69.5" cy="60.5" r="1.5" fill="#ffffff" />
+            <circle cx="93.5" cy="60.5" r="1.5" fill="#ffffff" />
+            <ellipse cx="60" cy="70" rx="5" ry="3" fill="#f472b6" opacity="0.65" />
+            <ellipse cx="100" cy="70" rx="5" ry="3" fill="#f472b6" opacity="0.65" />
+            <polygon points="76,69 84,69 80,74" fill="#f472b6" />
+            <path d="M 72,77 Q 80,85 88,77" fill="none" stroke="#9a3412" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </svg>
+      `;
+    }
+
+    const ANIMALS = [
+      {
+        id: 'monyet',
+        name: 'Momo Monyet',
+        emoji: '🐵',
+        svg: `<svg viewBox="0 0 120 135" class="w-full h-full">
+          <ellipse cx="60" cy="126" rx="28" ry="6" fill="rgba(0,0,0,0.18)"/>
+          <rect x="40" y="72" width="40" height="36" rx="14" fill="#92400e"/>
+          <rect x="46" y="76" width="28" height="24" rx="8" fill="#fde68a"/>
+          <rect x="42" y="104" width="14" height="20" rx="6" fill="#78350f"/>
+          <rect x="64" y="104" width="14" height="20" rx="6" fill="#78350f"/>
+          <circle cx="28" cy="44" r="11" fill="#92400e"/><circle cx="28" cy="44" r="6" fill="#fed7aa"/>
+          <circle cx="92" cy="44" r="11" fill="#92400e"/><circle cx="92" cy="44" r="6" fill="#fed7aa"/>
+          <circle cx="60" cy="44" r="27" fill="#92400e"/>
+          <ellipse cx="60" cy="49" rx="20" ry="17" fill="#fed7aa"/>
+          <circle cx="52" cy="43" r="3.5" fill="#0f172a"/><circle cx="68" cy="43" r="3.5" fill="#0f172a"/>
+          <path d="M 52,53 Q 60,61 68,53" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'gajah',
+        name: 'Ciko Gajah',
+        emoji: '🐘',
+        svg: `<svg viewBox="0 0 120 135" class="w-full h-full">
+          <ellipse cx="60" cy="126" rx="30" ry="6" fill="rgba(0,0,0,0.18)"/>
+          <rect x="38" y="72" width="44" height="38" rx="15" fill="#60a5fa"/>
+          <rect x="42" y="106" width="15" height="18" rx="6" fill="#3b82f6"/>
+          <rect x="63" y="106" width="15" height="18" rx="6" fill="#3b82f6"/>
+          <ellipse cx="25" cy="46" rx="14" ry="18" fill="#93c5fd"/>
+          <ellipse cx="95" cy="46" rx="14" ry="18" fill="#93c5fd"/>
+          <circle cx="60" cy="44" r="27" fill="#60a5fa"/>
+          <circle cx="50" cy="41" r="3.5" fill="#0f172a"/><circle cx="70" cy="41" r="3.5" fill="#0f172a"/>
+          <path d="M 55,48 Q 60,68 72,62" fill="none" stroke="#2563eb" stroke-width="8" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'kucing',
+        name: 'Kiki Kucing',
+        emoji: '🐱',
+        svg: `<svg viewBox="0 0 120 135" class="w-full h-full">
+          <ellipse cx="60" cy="126" rx="28" ry="6" fill="rgba(0,0,0,0.18)"/>
+          <rect x="40" y="72" width="40" height="36" rx="14" fill="#fb923c"/>
+          <rect x="43" y="104" width="13" height="20" rx="6" fill="#f97316"/>
+          <rect x="64" y="104" width="13" height="20" rx="6" fill="#f97316"/>
+          <polygon points="34,34 42,12 54,28" fill="#fb923c"/>
+          <polygon points="86,34 78,12 66,28" fill="#fb923c"/>
+          <circle cx="60" cy="45" r="26" fill="#fdba74"/>
+          <circle cx="51" cy="43" r="3.5" fill="#0f172a"/><circle cx="69" cy="43" r="3.5" fill="#0f172a"/>
+          <polygon points="57,49 63,49 60,53" fill="#ec4899"/>
+          <path d="M 52,55 Q 60,61 68,55" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'panda',
+        name: 'Pipi Panda',
+        emoji: '🐼',
+        svg: `<svg viewBox="0 0 120 135" class="w-full h-full">
+          <ellipse cx="60" cy="126" rx="28" ry="6" fill="rgba(0,0,0,0.18)"/>
+          <rect x="40" y="72" width="40" height="36" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <rect x="40" y="72" width="40" height="14" rx="7" fill="#1e293b"/>
+          <rect x="43" y="104" width="14" height="20" rx="6" fill="#1e293b"/>
+          <rect x="63" y="104" width="14" height="20" rx="6" fill="#1e293b"/>
+          <circle cx="38" cy="24" r="10" fill="#1e293b"/><circle cx="82" cy="24" r="10" fill="#1e293b"/>
+          <circle cx="60" cy="45" r="27" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <ellipse cx="49" cy="43" rx="7" ry="6" fill="#1e293b"/><ellipse cx="71" cy="43" rx="7" ry="6" fill="#1e293b"/>
+          <circle cx="49" cy="43" r="2.5" fill="#ffffff"/><circle cx="71" cy="43" r="2.5" fill="#ffffff"/>
+          <ellipse cx="60" cy="50" rx="4" ry="3" fill="#1e293b"/>
+          <path d="M 53,55 Q 60,61 67,55" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'burung',
+        name: 'Bibi Burung',
+        emoji: '🐦',
+        svg: `<svg viewBox="0 0 120 135" class="w-full h-full">
+          <ellipse cx="60" cy="126" rx="26" ry="6" fill="rgba(0,0,0,0.18)"/>
+          <ellipse cx="60" cy="88" rx="22" ry="22" fill="#38bdf8"/>
+          <ellipse cx="60" cy="91" rx="14" ry="14" fill="#fef08a"/>
+          <line x1="52" y1="108" x2="52" y2="122" stroke="#f97316" stroke-width="4"/>
+          <line x1="68" y1="108" x2="68" y2="122" stroke="#f97316" stroke-width="4"/>
+          <circle cx="60" cy="48" r="24" fill="#38bdf8"/>
+          <polygon points="55,16 60,26 65,16" fill="#facc15"/>
+          <circle cx="51" cy="45" r="3.5" fill="#0f172a"/><circle cx="69" cy="45" r="3.5" fill="#0f172a"/>
+          <polygon points="54,51 66,51 60,60" fill="#f97316"/>
+        </svg>`
+      }
+    ];
+
+    /* =======================================================================
+       GAME STATE & UI SYNCHRONIZATION
+       ======================================================================= */
+    const state = {
+      playerName: '',
+      animalId: '',
+      score: 0,
+      stars: 0,
+      completedGames: [false, false, false, false],
+      practiceLogs: {
+        rumah: '',
+        sekolahDone: false,
+        masyarakat: ''
+      }
+    };
+
+    function getAnimal() {
+      return ANIMALS.find((a) => a.id === state.animalId) || ANIMALS[0];
+    }
+
+    function adjustScore(delta) {
+      state.score = Math.max(0, state.score + delta);
+      syncHUD();
+    }
+
+    function adjustStars(delta) {
+      state.stars = Math.max(0, state.stars + delta);
+      syncHUD();
+    }
+
+    function syncHUD() {
+      const animal = getAnimal();
+      const displayName = state.playerName || 'Petualang';
+      document.querySelectorAll('.player-name-out').forEach((el) => {
+        el.textContent = displayName;
+      });
+      document.querySelectorAll('.hud-animal-emoji').forEach((el) => {
+        el.textContent = animal.emoji;
+      });
+      document.querySelectorAll('.hud-score-val').forEach((el) => {
+        el.textContent = state.score;
+      });
+      document.querySelectorAll('.hud-stars-val').forEach((el) => {
+        el.textContent = state.stars;
+      });
+      document.querySelectorAll('.player-animal-svg').forEach((el) => {
+        el.innerHTML = animal.svg;
+      });
+    }
+
+    function mountSharedChrome() {
+      document.getElementById('nana-intro-svg').innerHTML = renderNanaSVG(true);
+      document.getElementById('nana-home-svg').innerHTML = renderNanaSVG(false);
+      document.getElementById('nana-guide-svg').innerHTML = renderNanaSVG(false);
+      document.getElementById('nana-map-svg').innerHTML = renderNanaSVG(false);
+      document.getElementById('nana-g1-svg').innerHTML = renderNanaSVG(false);
+      document.getElementById('nana-g2-svg').innerHTML = renderNanaSVG(false);
+      document.getElementById('nana-g3-svg').innerHTML = renderNanaSVG(false);
+      document.getElementById('nana-g4-svg').innerHTML = renderNanaSVG(false);
+      document.getElementById('nana-tree-svg').innerHTML = renderNanaSVG(true);
+
+      const tpl = document.getElementById('hud-template');
+      document.querySelectorAll('.hud-slot').forEach((slot) => {
+        slot.innerHTML = '';
+        const clone = tpl.content.cloneNode(true);
+        clone.querySelector('.hud-map-btn').addEventListener('click', () => goToScreen('screen-map'));
+        slot.appendChild(clone);
+      });
+
+      document.querySelectorAll('.dpad-slot').forEach((slot) => {
+        slot.innerHTML = `
+          <div class="inline-grid grid-cols-3 grid-rows-2 gap-1.5">
+            <div></div>
+            <button type="button" onmousedown="pressDir('up')" onmouseup="releaseDir()" onmouseleave="releaseDir()" ontouchstart="pressDir('up'); event.preventDefault();" ontouchend="releaseDir()" class="w-11 h-10 rounded-xl bg-gradient-to-b from-blue-400 to-blue-600 text-white font-black border-2 border-white shadow active:translate-y-0.5">▲</button>
+            <div></div>
+            <button type="button" onmousedown="pressDir('left')" onmouseup="releaseDir()" onmouseleave="releaseDir()" ontouchstart="pressDir('left'); event.preventDefault();" ontouchend="releaseDir()" class="w-11 h-10 rounded-xl bg-gradient-to-b from-blue-400 to-blue-600 text-white font-black border-2 border-white shadow active:translate-y-0.5">◀</button>
+            <button type="button" onmousedown="pressDir('down')" onmouseup="releaseDir()" onmouseleave="releaseDir()" ontouchstart="pressDir('down'); event.preventDefault();" ontouchend="releaseDir()" class="w-11 h-10 rounded-xl bg-gradient-to-b from-blue-400 to-blue-600 text-white font-black border-2 border-white shadow active:translate-y-0.5">▼</button>
+            <button type="button" onmousedown="pressDir('right')" onmouseup="releaseDir()" onmouseleave="releaseDir()" ontouchstart="pressDir('right'); event.preventDefault();" ontouchend="releaseDir()" class="w-11 h-10 rounded-xl bg-gradient-to-b from-blue-400 to-blue-600 text-white font-black border-2 border-white shadow active:translate-y-0.5">▶</button>
+          </div>
+        `;
+      });
+
+      syncHUD();
+    }
+
+    /* =======================================================================
+       SCREEN NAVIGATION & INTRO TYPEWRITER
+       ======================================================================= */
+    let currentArena = null;
+    let introTimer = null;
+    const introMsg =
+      '“Halo, teman-teman! Selamat datang di Petualangan Anak Tertib! Yuk, ikut Nana menjelajahi dunia dan belajar menjadi anak yang disiplin serta bertanggung jawab!”';
+
+    function runIntroAnimation() {
+      const textEl = document.getElementById('intro-speech');
+      const bannerEl = document.getElementById('intro-title-banner');
+      const btnWrap = document.getElementById('intro-continue-wrap');
+      textEl.textContent = '';
+      bannerEl.classList.remove('show');
+      bannerEl.classList.add('opacity-0', 'scale-90');
+      btnWrap.classList.add('hidden');
+
+      clearInterval(introTimer);
+      let i = 0;
+      setTimeout(() => {
+        introTimer = setInterval(() => {
+          textEl.textContent += introMsg.charAt(i);
+          i++;
+          if (i >= introMsg.length) {
+            clearInterval(introTimer);
+            bannerEl.classList.remove('opacity-0', 'scale-90');
+            bannerEl.classList.add('opacity-100', 'scale-100');
+            setTimeout(() => btnWrap.classList.remove('hidden'), 450);
+          }
+        }, 24);
+      }, 650);
+    }
+
+    function goToScreen(screenId) {
+      releaseDir();
+      closeModal();
+      document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+      const target = document.getElementById(screenId);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      if (screenId === 'screen-map') {
+        currentArena = 'map';
+        renderMapNodes();
+        updateMapProximity();
+      } else if (screenId === 'screen-game1') {
+        currentArena = 'g1';
+      } else if (screenId === 'screen-game3') {
+        currentArena = 'g3';
+      } else if (screenId === 'screen-game4') {
+        currentArena = 'g4';
+      } else {
+        currentArena = null;
+      }
+
+      if (screenId === 'screen-startree') renderStarTree();
+      if (screenId === 'screen-certificate') renderCertificate();
+      syncHUD();
+    }
+
+    /* =======================================================================
+       HOME SCREEN SELECTION
+       ======================================================================= */
+    function renderAnimalGrid() {
+      const grid = document.getElementById('animal-grid');
+      grid.innerHTML = ANIMALS.map((a) => {
+        const selected = state.animalId === a.id;
+        return `
+          <button type="button" onclick="chooseAnimal('${a.id}')" class="relative rounded-2xl p-2.5 border-3 text-center transition-all cursor-pointer ${
+            selected
+              ? 'border-orange-500 bg-gradient-to-b from-orange-50 to-orange-100 shadow-md -translate-y-0.5'
+              : 'border-slate-200 bg-slate-50 hover:border-sky-400 hover:-translate-y-0.5'
+          }">
+            ${selected ? '<span class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-emerald-500 text-white text-xs font-black flex items-center justify-center">✓</span>' : ''}
+            <div class="w-16 h-18 mx-auto">${a.svg}</div>
+            <div class="font-extrabold text-xs text-slate-800 mt-1">${a.emoji} ${a.name.split(' ')[0]}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function chooseAnimal(id) {
+      state.animalId = id;
+      document.getElementById('home-validation-msg').classList.add('hidden');
+      renderAnimalGrid();
+      syncHUD();
+    }
+
+    function submitHomeSelection() {
+      const nameInput = document.getElementById('input-player-name');
+      const nameVal = nameInput.value.trim();
+      const alertBox = document.getElementById('home-validation-msg');
+      const alertText = document.getElementById('home-validation-text');
+
+      if (!nameVal) {
+        alertText.textContent = 'Yuk, isi nama kamu terlebih dahulu!';
+        alertBox.classList.remove('hidden');
+        alertBox.classList.add('flex');
+        nameInput.focus();
+        return;
+      }
+      if (!state.animalId) {
+        alertText.textContent = 'Pilih karakter hewan lucumu dulu ya!';
+        alertBox.classList.remove('hidden');
+        alertBox.classList.add('flex');
+        return;
+      }
+
+      state.playerName = nameVal;
+      syncHUD();
+      goToScreen('screen-cptp');
+    }
+
+    function restartFromHome() {
+      state.score = 0;
+      state.stars = 0;
+      state.completedGames = [false, false, false, false];
+      state.practiceLogs = { rumah: '', sekolahDone: false, masyarakat: '' };
+      syncHUD();
+      goToScreen('screen-home');
+    }
+
+    /* =======================================================================
+       MOVEMENT & PROXIMITY (KEYBOARD + D-PAD)
+       ======================================================================= */
+    const arenaPos = {
+      map: { x: 16, y: 53 },
+      g1: { x: 50, y: 78 },
+      g3: { x: 50, y: 50 },
+      g4: { x: 50, y: 84 }
+    };
+    const dirFlags = { up: false, down: false, left: false, right: false };
+    let moveLoop = null;
+
+    function pressDir(d) {
+      dirFlags[d] = true;
+      if (!moveLoop) moveLoop = setInterval(stepMovement, 28);
+    }
+
+    function releaseDir() {
+      dirFlags.up = dirFlags.down = dirFlags.left = dirFlags.right = false;
+      clearInterval(moveLoop);
+      moveLoop = null;
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (document.getElementById('modal-overlay').classList.contains('open')) return;
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      if (['ArrowUp', 'w', 'W'].includes(e.key)) { dirFlags.up = true; e.preventDefault(); }
+      if (['ArrowDown', 's', 'S'].includes(e.key)) { dirFlags.down = true; e.preventDefault(); }
+      if (['ArrowLeft', 'a', 'A'].includes(e.key)) { dirFlags.left = true; e.preventDefault(); }
+      if (['ArrowRight', 'd', 'D'].includes(e.key)) { dirFlags.right = true; e.preventDefault(); }
+      if ([' ', 'Enter'].includes(e.key)) triggerNearestAction();
+
+      if (!moveLoop && (dirFlags.up || dirFlags.down || dirFlags.left || dirFlags.right)) {
+        moveLoop = setInterval(stepMovement, 28);
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (['ArrowUp', 'w', 'W'].includes(e.key)) dirFlags.up = false;
+      if (['ArrowDown', 's', 'S'].includes(e.key)) dirFlags.down = false;
+      if (['ArrowLeft', 'a', 'A'].includes(e.key)) dirFlags.left = false;
+      if (['ArrowRight', 'd', 'D'].includes(e.key)) dirFlags.right = false;
+      if (!dirFlags.up && !dirFlags.down && !dirFlags.left && !dirFlags.right) {
+        clearInterval(moveLoop);
+        moveLoop = null;
+      }
+    });
+
+    function stepMovement() {
+      if (!currentArena || !arenaPos[currentArena]) return;
+      const p = arenaPos[currentArena];
+      const spd = 1.4;
+      if (dirFlags.up) p.y = Math.max(12, p.y - spd);
+      if (dirFlags.down) p.y = Math.min(90, p.y + spd);
+      if (dirFlags.left) p.x = Math.max(6, p.x - spd);
+      if (dirFlags.right) p.x = Math.min(94, p.x + spd);
+
+      const token = document.getElementById(currentArena + '-player');
+      if (token) {
+        token.style.left = p.x + '%';
+        token.style.top = p.y + '%';
+      }
+      if (currentArena === 'map') updateMapProximity();
+      if (currentArena === 'g1') updateG1Proximity();
+      if (currentArena === 'g3') updateG3Proximity();
+      if (currentArena === 'g4') updateG4Proximity();
+    }
+
+    function distancePct(a, b, c, d) {
+      return Math.hypot(a - c, b - d);
+    }
+
+    function triggerNearestAction() {
+      if (currentArena === 'map' && nearMapPos) openGame(nearMapPos.id);
+      if (currentArena === 'g1' && nearG1Spot) handleG1Spot(nearG1Spot);
+      if (currentArena === 'g3' && nearG3Spot) handleG3Spot(nearG3Spot);
+      if (currentArena === 'g4' && nearG4Item) pickG4Item(nearG4Item.id);
+    }
+
+    /* =======================================================================
+       MAIN MAP LOGIC
+       ======================================================================= */
+    const MAP_STOPS = [
+      { id: 1, label: 'PERMAINAN 1', name: 'Simulasi Dunia Anak Tertib', x: 16, y: 46, icon: '🏠' },
+      { id: 2, label: 'PERMAINAN 2', name: 'Art Puzzle Anak Tertib', x: 40, y: 31, icon: '🧩' },
+      { id: 3, label: 'PERMAINAN 3', name: 'Petualangan Jalan Tertib', x: 65, y: 36, icon: '🚶' },
+      { id: 4, label: 'PERMAINAN 4', name: 'Tata Lingkungan Sekolah', x: 86, y: 43, icon: '🏫' }
+    ];
+    let nearMapPos = null;
+
+    function enterMapScreen() {
+      arenaPos.map = { x: 16, y: 53 };
+      const p = document.getElementById('map-player');
+      if (p) { p.style.left = '16%'; p.style.top = '53%'; }
+      goToScreen('screen-map');
+    }
+
+    function renderMapNodes() {
+      const container = document.getElementById('map-nodes-container');
+      container.innerHTML = MAP_STOPS.map((stop) => {
+        const done = state.completedGames[stop.id - 1];
+        return `
+          <div onclick="openGame(${stop.id})" class="map-pos-node" style="left:${stop.x}%; top:${stop.y}%;">
+            <div class="pos-circle ${done ? 'done-pos' : 'active-pos'}">${done ? '✓' : stop.icon}</div>
+            <div class="pos-pill">${stop.label}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateMapProximity() {
+      const p = arenaPos.map;
+      nearMapPos = null;
+      for (const stop of MAP_STOPS) {
+        if (distancePct(p.x, p.y, stop.x, stop.y) < 13) {
+          nearMapPos = stop;
+          break;
+        }
+      }
+      const actionBox = document.getElementById('map-enter-action');
+      const guideText = document.getElementById('map-guide-text');
+      if (nearMapPos) {
+        guideText.innerHTML = `Kamu tiba di <strong>${nearMapPos.label}: ${nearMapPos.name}</strong>! Tekan tombol di samping untuk bermain!`;
+        actionBox.innerHTML = `<button type="button" onclick="openGame(${nearMapPos.id})" class="c-btn green">🚪 MASUK ${nearMapPos.label}</button>`;
+      } else {
+        actionBox.innerHTML = '';
+      }
+    }
+
+    function openGame(num) {
+      if (num === 1) initGame1(0);
+      else if (num === 2) initGame2(0);
+      else if (num === 3) initGame3(0);
+      else if (num === 4) initGame4(0);
+    }
+
+    /* =======================================================================
+       GAME 1 – SIMULASI DUNIA ANAK TERTIB
+       ======================================================================= */
+    const GAME1_LEVELS = [
+      {
+        title: 'Level 1: Rumah',
+        bg: `<svg viewBox="0 0 1000 560" class="w-full h-full" preserveAspectRatio="none">
+          <rect width="1000" height="560" fill="#fef3c7"/>
+          <rect x="0" y="180" width="500" height="380" fill="#fde68a" stroke="#d97706" stroke-width="4"/>
+          <rect x="500" y="180" width="500" height="380" fill="#fed7aa" stroke="#ea580c" stroke-width="4"/>
+          <rect x="0" y="0" width="500" height="180" fill="#e0f2fe"/>
+          <rect x="500" y="0" width="500" height="180" fill="#fce7f3"/>
+          <text x="250" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#0369a1">🛏️ KAMAR TIDUR</text>
+          <text x="750" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#9d174d">🛋️ RUANG KELUARGA</text>
+          <rect x="55" y="120" width="150" height="110" rx="12" fill="#3b82f6" stroke="#1d4ed8" stroke-width="4"/>
+          <rect x="760" y="110" width="170" height="65" rx="12" fill="#ef4444" stroke="#991b1b" stroke-width="4"/>
+          <rect x="360" y="115" width="95" height="95" rx="8" fill="#92400e"/>
+          <rect x="830" y="360" width="110" height="75" rx="10" fill="#f59e0b" stroke="#78350f" stroke-width="4"/>
+        </svg>`,
+        spots: [
+          {
+            id: 'g1_r1', x: 20, y: 42, messyIcon: '🛏️💥', cleanIcon: '🛏️✨',
+            messyLabel: 'Kasur Berantakan', cleanLabel: 'Kasur Rapi',
+            q: 'Selimut dan bantal di kamar tidur masih berantakan setelah bangun tidur. Merapikan tempat tidur termasuk apa dan mengapa harus dilakukan?',
+            opts: [
+              'Kewajiban anak di rumah, agar kamar tetap bersih, nyaman, dan melatih tanggung jawab.',
+              'Hak anak di rumah, karena orang tua wajib merapikan kamar anak setiap pagi.',
+              'Bukan aturan, karena kamar tidur tidak pernah dilihat tamu.'
+            ],
+            ans: 0,
+            why: 'Merapikan tempat tidur adalah kewajiban anggota keluarga agar kamar nyaman dan melatih kedisiplinan.',
+            actPos: { x: 20, y: 42 }
+          },
+          {
+            id: 'g1_r2', x: 78, y: 66, messyIcon: '🧸🚗', cleanIcon: '📦✅',
+            messyLabel: 'Mainan Berserakan', cleanLabel: 'Mainan Tertata',
+            q: 'Mainan adik berserakan di lantai ruang keluarga. Mengapa kita harus menyimpan mainan kembali ke tempatnya?',
+            opts: [
+              'Sebagai kewajiban menjaga rumah agar tidak ada yang tersandung dan ruangan tetap aman serta rapi.',
+              'Supaya mainan bisa dibuang ke tempat sampah.',
+              'Karena mainan tidak boleh disentuh lagi.'
+            ],
+            ans: 0,
+            why: 'Menyimpan mainan menjaga keselamatan anggota keluarga dan kerapian ruang bersama.',
+            actPos: { x: 86, y: 72 }
+          },
+          {
+            id: 'g1_r3', x: 42, y: 46, messyIcon: '📚💦', cleanIcon: '📚✨',
+            messyLabel: 'Buku di Lantai', cleanLabel: 'Buku di Rak',
+            q: 'Buku pelajaran tergeletak di lantai setelah belajar. Apa tindakan yang tepat?',
+            opts: [
+              'Menyusun buku ke rak agar tidak rusak dan mudah ditemukan saat belajar.',
+              'Membiarkannya di lantai hingga besok.',
+              'Melipat halaman bukunya agar tidak lupa.'
+            ],
+            ans: 0,
+            why: 'Menyusun buku di rak menjaga perlengkapan belajar tetap awet dan rapi.',
+            actPos: { x: 41, y: 36 }
+          }
+        ]
+      },
+      {
+        title: 'Level 2: Sekolah',
+        bg: `<svg viewBox="0 0 1000 560" class="w-full h-full" preserveAspectRatio="none">
+          <rect width="1000" height="560" fill="#e0f2fe"/>
+          <rect x="0" y="165" width="660" height="395" fill="#fef9c3" stroke="#ca8a04" stroke-width="4"/>
+          <rect x="660" y="165" width="340" height="395" fill="#86efac" stroke="#16a34a" stroke-width="4"/>
+          <text x="330" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#1e3a8a">🏫 RUANG KELAS IV</text>
+          <text x="830" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#14532d">🌿 HALAMAN SEKOLAH</text>
+          <rect x="170" y="55" width="280" height="90" rx="8" fill="#14532d" stroke="#78350f" stroke-width="6"/>
+          <text x="310" y="105" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">Pancasila & Aturan</text>
+        </svg>`,
+        spots: [
+          {
+            id: 'g1_s1', x: 76, y: 65, messyIcon: '🗑️🍌', cleanIcon: '🗑️✨',
+            messyLabel: 'Sampah di Halaman', cleanLabel: 'Halaman Bersih',
+            q: 'Ada bungkus jajanan di halaman sekolah. Membuang sampah pada tempatnya termasuk apa?',
+            opts: [
+              'Kewajiban warga sekolah agar lingkungan bersih, sehat, dan nyaman untuk belajar.',
+              'Hak siswa untuk membuang sampah sembarangan.',
+              'Tugas penjaga sekolah saja.'
+            ],
+            ans: 0,
+            why: 'Menjaga kebersihan sekolah adalah kewajiban bersama agar lingkungan sehat.',
+            actPos: { x: 86, y: 68 }
+          },
+          {
+            id: 'g1_s2', x: 24, y: 54, messyIcon: '🧹🍂', cleanIcon: '✨🏫',
+            messyLabel: 'Lantai Kelas Berdebu', cleanLabel: 'Kelas Disapu',
+            q: 'Mengapa melaksanakan piket kelas sangat penting bagi seluruh siswa?',
+            opts: [
+              'Agar kelas bersih sehingga semua siswa dapat menikmati hak belajar dengan nyaman.',
+              'Supaya tidak perlu mendengarkan guru.',
+              'Karena siswa yang piket boleh pulang lebih awal.'
+            ],
+            ans: 0,
+            why: 'Kewajiban piket membantu terwujudnya kelas yang bersih dan kondusif untuk belajar.',
+            actPos: { x: 24, y: 54 }
+          },
+          {
+            id: 'g1_s3', x: 54, y: 44, messyIcon: '📖🌀', cleanIcon: '📚✅',
+            messyLabel: 'Buku Pojok Baca Acak', cleanLabel: 'Pojok Baca Rapi',
+            q: 'Setelah membaca buku di pojok baca kelas, apa yang sebaiknya kita lakukan?',
+            opts: [
+              'Mengembalikannya ke rak dengan rapi agar teman lain juga bisa memakainya.',
+              'Menyimpannya di tas tanpa izin.',
+              'Meninggalkannya terbuka di lantai.'
+            ],
+            ans: 0,
+            why: 'Merapikan buku menghormati hak teman lain untuk ikut membaca.',
+            actPos: { x: 54, y: 44 }
+          }
+        ]
+      },
+      {
+        title: 'Level 3: Masyarakat',
+        bg: `<svg viewBox="0 0 1000 560" class="w-full h-full" preserveAspectRatio="none">
+          <rect width="1000" height="560" fill="#86efac"/>
+          <rect x="0" y="250" width="1000" height="120" fill="#94a3b8"/>
+          <line x1="0" y1="310" x2="1000" y2="310" stroke="#fff" stroke-width="5" stroke-dasharray="22 18"/>
+          <rect x="70" y="55" width="150" height="95" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="4"/>
+          <polygon points="60,58 145,12 230,58" fill="#3b82f6"/>
+          <circle cx="480" cy="110" r="55" fill="#16a34a"/>
+          <rect x="650" y="155" width="120" height="32" rx="6" fill="#b45309" stroke="#78350f" stroke-width="3"/>
+        </svg>`,
+        spots: [
+          {
+            id: 'g1_m1', x: 31, y: 74, messyIcon: '🥀💧', cleanIcon: '🌺✨',
+            messyLabel: 'Tanaman Taman Layu', cleanLabel: 'Tanaman Segar',
+            q: 'Tanaman di taman lingkungan tampak layu. Menjaga tanaman lingkungan termasuk apa?',
+            opts: [
+              'Kewajiban warga masyarakat agar lingkungan asri, sejuk, dan indah dinikmati bersama.',
+              'Hak memetik bunga sesuka hati.',
+              'Bukan urusan anak-anak.'
+            ],
+            ans: 0,
+            why: 'Merawat tanaman bersama membuat lingkungan tempat tinggal sejuk dan indah.',
+            actPos: { x: 31, y: 74 }
+          },
+          {
+            id: 'g1_m2', x: 71, y: 32, messyIcon: '🪑🍂', cleanIcon: '🪑✨',
+            messyLabel: 'Bangku Taman Kotor', cleanLabel: 'Bangku Bersih',
+            q: 'Mengapa kita tidak boleh mengotori atau merusak bangku fasilitas umum?',
+            opts: [
+              'Karena fasilitas umum milik bersama; menjaganya melindungi hak kenyamanan semua warga.',
+              'Karena bangku taman hanya untuk pajangan.',
+              'Karena tidak ada aturan di taman.'
+            ],
+            ans: 0,
+            why: 'Menjaga fasilitas umum menghargai hak kenyamanan seluruh warga.',
+            actPos: { x: 71, y: 32 }
+          },
+          {
+            id: 'g1_m3', x: 16, y: 34, messyIcon: '👵🛍️', cleanIcon: '🤝😊',
+            messyLabel: 'Tetangga Kesulitan', cleanLabel: 'Tetangga Terbantu',
+            q: 'Apa dampak positif menyapa dan membantu tetangga yang kesulitan membawa barang?',
+            opts: [
+              'Mempererat kerukunan dan menciptakan lingkungan yang rukun serta peduli.',
+              'Membuat tetangga tidak mau berjalan sendiri.',
+              'Menimbulkan pertengkaran.'
+            ],
+            ans: 0,
+            why: 'Sikap saling membantu menumbuhkan kerukunan dan kepedulian di masyarakat.',
+            actPos: { x: 16, y: 34 }
+          }
+        ]
+      }
+    ];
+
+    let g1Lvl = 0;
+    let g1Status = {};
+    let nearG1Spot = null;
+
+    function initGame1(lvlIdx = 0) {
+      g1Lvl = lvlIdx;
+      g1Status = {};
+      GAME1_LEVELS[lvlIdx].spots.forEach((s) => (g1Status[s.id] = 'quiz'));
+      arenaPos.g1 = { x: 50, y: 78 };
+      const p = document.getElementById('g1-player');
+      if (p) { p.style.left = '50%'; p.style.top = '78%'; }
+      goToScreen('screen-game1');
+      renderGame1();
+    }
+
+    function renderGame1() {
+      const lvl = GAME1_LEVELS[g1Lvl];
+      document.getElementById('g1-level-label').textContent = lvl.title;
+      document.getElementById('g1-bg-slot').innerHTML = lvl.bg;
+      const doneCnt = lvl.spots.filter((s) => g1Status[s.id] === 'done').length;
+      document.getElementById('g1-done-count').textContent = `${doneCnt}/${lvl.spots.length}`;
+
+      document.getElementById('g1-level-tabs').innerHTML = GAME1_LEVELS.map(
+        (l, idx) => `<button type="button" onclick="initGame1(${idx})" class="c-btn ${idx === g1Lvl ? 'gold' : 'blue'} sm">Lv ${idx + 1}</button>`
+      ).join('');
+
+      document.getElementById('g1-spots-slot').innerHTML = lvl.spots.map((s) => {
+        const st = g1Status[s.id];
+        const isAct = st === 'action';
+        const isDone = st === 'done';
+        const x = isAct ? s.actPos.x : s.x;
+        const y = isAct ? s.actPos.y : s.y;
+        const icon = isDone ? s.cleanIcon : isAct ? '⚡' + s.messyIcon : s.messyIcon;
+        const label = isDone ? s.cleanLabel : isAct ? 'TERAPKAN AKSI!' : s.messyLabel;
+        return `
+          <div id="g1-spot-${s.id}" onclick="handleG1SpotById('${s.id}')" class="spot-marker ${isDone ? 'done' : ''}" style="left:${x}%; top:${y}%;">
+            <div class="spot-bubble">${icon}</div>
+            <div class="spot-label">${label}</div>
+          </div>
+        `;
+      }).join('');
+
+      updateG1Proximity();
+    }
+
+    function updateG1Proximity() {
+      const lvl = GAME1_LEVELS[g1Lvl];
+      const p = arenaPos.g1;
+      nearG1Spot = null;
+      lvl.spots.forEach((s) => {
+        const st = g1Status[s.id];
+        const x = st === 'action' ? s.actPos.x : s.x;
+        const y = st === 'action' ? s.actPos.y : s.y;
+        const el = document.getElementById('g1-spot-' + s.id);
+        if (st !== 'done' && distancePct(p.x, p.y, x, y) < 13) {
+          nearG1Spot = s;
+          if (el) el.classList.add('near');
+        } else if (el) {
+          el.classList.remove('near');
+        }
+      });
+
+      const slot = document.getElementById('g1-action-slot');
+      if (nearG1Spot) {
+        const isAct = g1Status[nearG1Spot.id] === 'action';
+        slot.innerHTML = `<button type="button" onclick="handleG1Spot(nearG1Spot)" class="c-btn ${isAct ? 'green' : ''} sm">${isAct ? '⚡ TERAPKAN AKSI!' : '🔍 AMATI SITUASI'}</button>`;
+      } else {
+        slot.innerHTML = '';
+      }
+    }
+
+    function handleG1SpotById(id) {
+      const s = GAME1_LEVELS[g1Lvl].spots.find((item) => item.id === id);
+      if (s) handleG1Spot(s);
+    }
+
+    function handleG1Spot(s) {
+      const st = g1Status[s.id];
+      if (st === 'done') {
+        openModal(`
+          <h3 class="text-xl font-bold text-emerald-700">✅ ${s.cleanLabel}</h3>
+          <p class="mt-2 font-bold text-slate-700">Misi ini sudah selesai diterapkan! Ayo lanjutkan ke titik lainnya.</p>
+          <div class="mt-4 text-right"><button type="button" onclick="closeModal()" class="c-btn green sm">LANJUT ▶</button></div>
+        `);
+        return;
+      }
+
+      if (st === 'action') {
+        g1Status[s.id] = 'done';
+        adjustScore(10);
+        adjustStars(1);
+        renderGame1();
+        const allDone = GAME1_LEVELS[g1Lvl].spots.every((item) => g1Status[item.id] === 'done');
+        openModal(`
+          <div class="text-center">
+            <div class="text-5xl">${s.cleanIcon} 🎉</div>
+            <h3 class="text-xl font-bold text-emerald-700 mt-2">Aksi Berhasil Diterapkan! (+10 Poin & +1 ⭐)</h3>
+            <p class="mt-2 font-bold text-slate-700">Lingkungan kini menjadi <strong>${s.cleanLabel}</strong>!</p>
+            <div class="mt-4">
+              ${
+                allDone
+                  ? `<button type="button" onclick="closeModal(); nextGame1Level();" class="c-btn green">${g1Lvl < 2 ? 'LANJUT LEVEL BERIKUTNYA ▶' : 'SELESAI GAME 1 🏆'}</button>`
+                  : `<button type="button" onclick="closeModal()" class="c-btn sm">LANJUT MISI LAIN ▶</button>`
+              }
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      openModal(`
+        <span class="inline-block bg-sky-600 text-white text-xs font-extrabold px-3 py-1 rounded-full mb-2">🐰 Nana • Analisis Aturan</span>
+        <h3 class="text-lg font-bold text-slate-900">${s.messyIcon} ${s.messyLabel}</h3>
+        <p class="mt-1.5 font-bold text-slate-700 text-sm sm:text-base">${s.q}</p>
+        <div id="g1-opts" class="mt-2">
+          ${s.opts.map((o, idx) => `<button type="button" onclick="answerG1('${s.id}', ${idx})" class="choice-btn">${String.fromCharCode(65 + idx)}. ${o}</button>`).join('')}
+        </div>
+        <div id="g1-res" class="mt-3"></div>
+      `);
+    }
+
+    function answerG1(id, idx) {
+      const s = GAME1_LEVELS[g1Lvl].spots.find((item) => item.id === id);
+      const btns = document.querySelectorAll('#g1-opts .choice-btn');
+      btns.forEach((b) => (b.disabled = true));
+      const ok = idx === s.ans;
+      btns[idx].classList.add(ok ? 'right' : 'wrong');
+      if (!ok) btns[s.ans].classList.add('right');
+
+      if (ok) adjustScore(10);
+      else { adjustScore(-10); adjustStars(-1); }
+
+      g1Status[s.id] = 'action';
+      renderGame1();
+
+      document.getElementById('g1-res').innerHTML = `
+        <div class="p-3 rounded-2xl border-2 font-bold text-sm ${ok ? 'bg-emerald-50 border-emerald-500 text-emerald-900' : 'bg-rose-50 border-rose-400 text-rose-900'}">
+          ${ok ? '🎉 ' + s.why : '💡 ' + s.why}
+          <div class="mt-2 pt-2 border-t border-dashed border-slate-400 text-blue-900">
+            ⚡ Sekarang arahkan karakter ke titik <strong>“TERAPKAN AKSI!”</strong> untuk menerapkan langsung aksinya!
+          </div>
+        </div>
+        <div class="mt-3 text-right"><button type="button" onclick="closeModal()" class="c-btn green sm">TERAPKAN SEKARANG ▶</button></div>
+      `;
+    }
+
+    function nextGame1Level() {
+      if (g1Lvl < GAME1_LEVELS.length - 1) {
+        initGame1(g1Lvl + 1);
+      } else {
+        state.completedGames[0] = true;
+        openModal(`
+          <div class="text-center">
+            <div class="text-5xl">🏠🏆⭐</div>
+            <h3 class="text-2xl font-bold text-emerald-700 mt-2">Permainan 1 Selesai!</h3>
+            <p class="mt-2 font-bold text-slate-700">Kamu telah menuntaskan simulasi tertib di Rumah, Sekolah, dan Masyarakat!</p>
+            <div class="mt-4"><button type="button" onclick="closeModal(); goToScreen('screen-map');" class="c-btn green">KEMBALI KE PETA ▶</button></div>
+          </div>
+        `);
+      }
+    }
+
+    /* =======================================================================
+       GAME 2 – ART PUZZLE (6, 9, 12 PIECES)
+       ======================================================================= */
+    const GAME2_PUZZLES = [
+      {
+        title: 'Level 1: Rumah (6 Potongan)',
+        cols: 3, rows: 2, env: 'rumah',
+        art: `<svg viewBox="0 0 400 300" class="w-full h-full">
+          <rect width="400" height="300" fill="#fef3c7"/>
+          <rect y="190" width="400" height="110" fill="#fde68a"/>
+          <rect x="25" y="135" width="145" height="90" rx="10" fill="#3b82f6"/>
+          <rect x="35" y="145" width="48" height="28" rx="6" fill="#fff"/>
+          <rect x="275" y="85" width="95" height="125" rx="8" fill="#92400e"/>
+          <rect x="285" y="100" width="75" height="18" fill="#facc15"/>
+          <rect x="285" y="132" width="75" height="18" fill="#4ade80"/>
+          <circle cx="215" cy="145" r="24" fill="#fed7aa"/>
+          <rect x="195" y="170" width="40" height="55" rx="12" fill="#fb923c"/>
+          <text x="200" y="34" text-anchor="middle" font-size="15" font-weight="900" fill="#92400e">MERAPIKAN KAMAR DI RUMAH</text>
+        </svg>`,
+        q: 'Gambar apa yang berhasil kamu susun, dan apa tindakan serta dampaknya jika kamu berada pada situasi di rumah tersebut?',
+        choices: [
+          { t: 'Merapikan kamar di rumah; saya merapikan kasur dan buku agar kamar nyaman serta melatih tanggung jawab.', ok: true },
+          { t: 'Membiarkan kamar berantakan karena bukan kewajiban anak.', ok: false },
+          { t: 'Mencoret dinding ruang tamu dengan spidol.', ok: false }
+        ]
+      },
+      {
+        title: 'Level 2: Sekolah (9 Potongan)',
+        cols: 3, rows: 3, env: 'sekolah',
+        art: `<svg viewBox="0 0 400 300" class="w-full h-full">
+          <rect width="400" height="300" fill="#e0f2fe"/>
+          <rect y="195" width="400" height="105" fill="#fef9c3"/>
+          <rect x="75" y="48" width="250" height="95" rx="8" fill="#14532d" stroke="#78350f" stroke-width="6"/>
+          <text x="200" y="100" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">KELAS BERSIH & TERTIB</text>
+          <rect x="310" y="175" width="52" height="68" rx="8" fill="#16a34a"/>
+          <circle cx="145" cy="155" r="22" fill="#fed7aa"/>
+          <rect x="127" y="178" width="36" height="52" rx="10" fill="#ef4444"/>
+          <line x1="172" y1="150" x2="195" y2="242" stroke="#92400e" stroke-width="6"/>
+          <text x="200" y="28" text-anchor="middle" font-size="15" font-weight="900" fill="#1e3a8a">PIKET KEBERSIHAN SEKOLAH</text>
+        </svg>`,
+        q: 'Perilaku tertib di sekolah apa yang tampak pada puzzle, dan apa dampaknya jika tidak dilaksanakan?',
+        choices: [
+          { t: 'Melaksanakan piket kelas dan membuang sampah pada tempatnya; jika tidak dilakukan kelas kotor dan belajar terganggu.', ok: true },
+          { t: 'Mengganggu teman belajar; dampaknya kelas menjadi lebih rapi.', ok: false },
+          { t: 'Membuang sampah di kolong meja agar cepat selesai.', ok: false }
+        ]
+      },
+      {
+        title: 'Level 3: Masyarakat (12 Potongan)',
+        cols: 4, rows: 3, env: 'masyarakat',
+        art: `<svg viewBox="0 0 400 300" class="w-full h-full">
+          <rect width="400" height="300" fill="#bae6fd"/>
+          <rect y="165" width="400" height="135" fill="#4ade80"/>
+          <circle cx="80" cy="125" r="45" fill="#15803d"/>
+          <rect x="72" y="158" width="16" height="45" fill="#78350f"/>
+          <circle cx="320" cy="130" r="42" fill="#16a34a"/>
+          <rect x="312" y="160" width="16" height="42" fill="#78350f"/>
+          <circle cx="185" cy="152" r="20" fill="#fed7aa"/>
+          <rect x="168" y="173" width="34" height="48" rx="10" fill="#2563eb"/>
+          <circle cx="245" cy="155" r="19" fill="#fed7aa"/>
+          <rect x="229" y="175" width="32" height="46" rx="10" fill="#f97316"/>
+          <text x="200" y="32" text-anchor="middle" font-size="15" font-weight="900" fill="#14532d">KERJA BAKTI & MERAWAT TAMAN</text>
+        </svg>`,
+        q: 'Situasi masyarakat apa yang tampak pada puzzle, dan apa yang harus kamu terapkan di lingkungan tempat tinggal?',
+        choices: [
+          { t: 'Warga merawat taman dan menjaga kebersihan; saya tidak menginjak tanaman serta membuang sampah pada tempatnya.', ok: true },
+          { t: 'Merusak tanaman taman karena bukan milik pribadi.', ok: false },
+          { t: 'Membuang bungkus makanan di jalan lingkungan.', ok: false }
+        ]
+      }
+    ];
+
+    let g2Lvl = 0;
+    let g2Slots = [];
+    let g2PickedPiece = null;
+
+    function initGame2(lvlIdx = 0) {
+      g2Lvl = lvlIdx;
+      const puz = GAME2_PUZZLES[lvlIdx];
+      g2Slots = new Array(puz.cols * puz.rows).fill(null);
+      g2PickedPiece = null;
+      document.getElementById('g2-preview-box').classList.add('hidden');
+      document.getElementById('g2-preview-art').innerHTML = puz.art;
+      goToScreen('screen-game2');
+      renderGame2();
+    }
+
+    function toggleG2Preview() {
+      document.getElementById('g2-preview-box').classList.toggle('hidden');
+    }
+
+    function slicePuzzleSVG(puz, idx) {
+      const col = idx % puz.cols;
+      const row = Math.floor(idx / puz.cols);
+      const w = 400 / puz.cols;
+      const h = 300 / puz.rows;
+      const inner = puz.art.replace(/<svg[^>]*>/, '').replace('</svg>', '');
+      return `<svg viewBox="${col * w} ${row * h} ${w} ${h}" class="w-full h-full" preserveAspectRatio="none">${inner}</svg>`;
+    }
+
+    function renderGame2() {
+      const puz = GAME2_PUZZLES[g2Lvl];
+      const total = puz.cols * puz.rows;
+      const count = g2Slots.filter((v) => v !== null).length;
+
+      document.getElementById('g2-level-label').textContent = puz.title;
+      document.getElementById('g2-progress-text').textContent = `${count} / ${total} Terpasang`;
+      document.getElementById('g2-lvl-buttons').innerHTML = GAME2_PUZZLES.map(
+        (_, i) => `<button type="button" onclick="initGame2(${i})" class="c-btn ${i === g2Lvl ? 'gold' : 'blue'} sm">Lv ${i + 1}</button>`
+      ).join('');
+
+      const board = document.getElementById('g2-board');
+      board.style.gridTemplateColumns = `repeat(${puz.cols}, 1fr)`;
+      board.classList.toggle('complete', count === total);
+
+      board.innerHTML = g2Slots.map((val, i) => {
+        if (val !== null) {
+          return `<div class="puz-slot filled">${slicePuzzleSVG(puz, val)}</div>`;
+        }
+        return `<div onclick="dropToG2Slot(${i})" ondragover="event.preventDefault()" ondrop="onDropG2(event, ${i})" class="puz-slot ${g2PickedPiece !== null ? 'hint-target' : ''}">
+          <span class="text-xs font-black text-amber-800">Kotak ${i + 1}</span>
+        </div>`;
+      }).join('');
+
+      const leftPieces = [];
+      for (let i = 0; i < total; i++) if (!g2Slots.includes(i)) leftPieces.push(i);
+      leftPieces.sort((a, b) => ((a * 5 + 2) % total) - ((b * 5 + 2) % total));
+
+      document.getElementById('g2-tray').innerHTML = leftPieces.map((pieceIdx) => `
+        <div draggable="true" ondragstart="onDragG2Start(event, ${pieceIdx})" onclick="pickG2Piece(${pieceIdx})" class="puz-piece ${g2PickedPiece === pieceIdx ? 'picked' : ''}">
+          ${slicePuzzleSVG(puz, pieceIdx)}
+        </div>
+      `).join('');
+
+      if (count === total) {
+        setTimeout(() => openG2Quiz(), 500);
+      }
+    }
+
+    function pickG2Piece(idx) {
+      g2PickedPiece = g2PickedPiece === idx ? null : idx;
+      renderGame2();
+    }
+
+    function onDragG2Start(ev, idx) {
+      g2PickedPiece = idx;
+      ev.dataTransfer.setData('text/plain', String(idx));
+    }
+
+    function onDropG2(ev, slotIdx) {
+      ev.preventDefault();
+      const raw = ev.dataTransfer.getData('text/plain');
+      if (raw !== '') g2PickedPiece = Number(raw);
+      dropToG2Slot(slotIdx);
+    }
+
+    function dropToG2Slot(slotIdx) {
+      if (g2PickedPiece === null) {
+        document.getElementById('g2-guide-msg').textContent = 'Pilih dulu salah satu potongan puzzle di sebelah kanan ya!';
+        return;
+      }
+      if (g2PickedPiece === slotIdx) {
+        g2Slots[slotIdx] = g2PickedPiece;
+        g2PickedPiece = null;
+        document.getElementById('g2-guide-msg').textContent = 'Bagus! Potongan terpasang di posisi yang tepat!';
+        renderGame2();
+      } else {
+        document.getElementById('g2-guide-msg').textContent = 'Belum cocok di kotak itu. Coba perhatikan bagian gambarnya lagi!';
+      }
+    }
+
+    function openG2Quiz() {
+      const puz = GAME2_PUZZLES[g2Lvl];
+      const shuffled = [...puz.choices].sort(() => Math.random() - 0.5);
+      openModal(`
+        <span class="inline-block bg-sky-600 text-white text-xs font-extrabold px-3 py-1 rounded-full mb-2">🐰 Nana • Tantangan Puzzle</span>
+        <h3 class="text-xl font-bold text-emerald-700">🎉 Gambar Puzzle Lengkap!</h3>
+        <div class="max-w-[240px] mx-auto my-2.5 rounded-xl overflow-hidden border-2 border-emerald-400">${puz.art}</div>
+        <p class="font-bold text-slate-800 text-sm sm:text-base">${puz.q}</p>
+        <div id="g2-quiz-list" class="mt-2">
+          ${shuffled.map((c, idx) => `<button type="button" onclick="answerG2Quiz(this, ${c.ok})" class="choice-btn">${String.fromCharCode(65 + idx)}. ${c.t}</button>`).join('')}
+        </div>
+        <div id="g2-practice-area" class="mt-3"></div>
+      `);
+    }
+
+    function answerG2Quiz(btn, ok) {
+      const puz = GAME2_PUZZLES[g2Lvl];
+      document.querySelectorAll('#g2-quiz-list .choice-btn').forEach((b) => (b.disabled = true));
+      btn.classList.add(ok ? 'right' : 'wrong');
+
+      if (ok) { adjustScore(10); adjustStars(1); }
+      else { adjustScore(-10); adjustStars(-1); }
+
+      let practiceBox = '';
+      if (puz.env === 'rumah') {
+        practiceBox = `
+          <div class="bg-orange-50 border-2 border-orange-300 rounded-2xl p-3.5">
+            <strong class="text-orange-900 text-sm">📝 Catatan Praktik Rumah (Kumpul Besok):</strong>
+            <textarea id="log-rumah" rows="2" class="w-full mt-1.5 p-2.5 rounded-xl border-2 border-orange-300 font-bold text-sm" placeholder="Contoh: Merapikan tempat tidur dan menyusun mainan...">${state.practiceLogs.rumah}</textarea>
+            <button type="button" onclick="saveG2Practice('rumah')" class="c-btn green sm w-full mt-2">SIMPAN & LANJUT LEVEL 2 ▶</button>
+          </div>
+        `;
+      } else if (puz.env === 'sekolah') {
+        practiceBox = `
+          <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3.5">
+            <strong class="text-sky-900 text-sm">🏫 Praktik Langsung di Sekolah:</strong>
+            <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1">Rapikan meja/alat tulismu dan pastikan sampah masuk ke tempat sampah sekarang!</p>
+            <label class="flex items-center gap-2 mt-2 font-extrabold text-xs sm:text-sm text-blue-900 cursor-pointer">
+              <input type="checkbox" id="log-sekolah" ${state.practiceLogs.sekolahDone ? 'checked' : ''} class="w-4 h-4" />
+              Saya sudah mempraktikkan kerapian & kebersihan di kelas!
+            </label>
+            <button type="button" onclick="saveG2Practice('sekolah')" class="c-btn green sm w-full mt-2.5">KONFIRMASI & LANJUT LEVEL 3 ▶</button>
+          </div>
+        `;
+      } else {
+        practiceBox = `
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3.5">
+            <strong class="text-emerald-900 text-sm">📝 Catatan Praktik Masyarakat (Kumpul Besok):</strong>
+            <textarea id="log-masyarakat" rows="2" class="w-full mt-1.5 p-2.5 rounded-xl border-2 border-emerald-300 font-bold text-sm" placeholder="Contoh: Membuang sampah di tempatnya dan merawat tanaman...">${state.practiceLogs.masyarakat}</textarea>
+            <button type="button" onclick="saveG2Practice('masyarakat')" class="c-btn green sm w-full mt-2">SIMPAN & SELESAI GAME 2 🏆</button>
+          </div>
+        `;
+      }
+      document.getElementById('g2-practice-area').innerHTML = practiceBox;
+    }
+
+    function saveG2Practice(type) {
+      if (type === 'rumah') {
+        const v = document.getElementById('log-rumah').value.trim();
+        state.practiceLogs.rumah = v || 'Merapikan kamar & membantu orang tua';
+        adjustScore(10); adjustStars(1);
+        closeModal();
+        initGame2(1);
+      } else if (type === 'sekolah') {
+        state.practiceLogs.sekolahDone = true;
+        adjustScore(10); adjustStars(1);
+        closeModal();
+        initGame2(2);
+      } else {
+        const v = document.getElementById('log-masyarakat').value.trim();
+        state.practiceLogs.masyarakat = v || 'Menjaga kebersihan & fasilitas lingkungan';
+        state.completedGames[1] = true;
+        adjustScore(10); adjustStars(1);
+        closeModal();
+        openModal(`
+          <div class="text-center">
+            <div class="text-5xl">🧩🏆⭐</div>
+            <h3 class="text-2xl font-bold text-emerald-700 mt-2">Permainan 2 Selesai!</h3>
+            <p class="mt-2 font-bold text-slate-700">Catatan praktik & aksi tertibmu sudah tersimpan!</p>
+            <div class="mt-4"><button type="button" onclick="closeModal(); goToScreen('screen-map');" class="c-btn green">KEMBALI KE PETA ▶</button></div>
+          </div>
+        `);
+      }
+    }
+
+    /* =======================================================================
+       GAME 3 – PETUALANGAN JALAN TERTIB
+       ======================================================================= */
+    const GAME3_LEVELS = [
+      {
+        title: 'Level 1: Sekolah & Sekitarnya',
+        spots: [
+          { id: 'g3_1a', x: 46, y: 24, icon: '🖍️🪑', label: 'Meja Dicoret', bad: true, desc: 'Meja belajar dicoret-coret spidol.', fix: ['Membersihkan meja dan tidak mencoret fasilitas sekolah.', 'Menambah coretan di meja lain.'], impact: 'Meja bersih dan fasilitas sekolah tetap terawat.' },
+          { id: 'g3_1b', x: 56, y: 46, icon: '🗣️💢', label: 'Mengganggu Teman', bad: true, desc: 'Berteriak saat teman sedang membaca.', fix: ['Menjaga ketenangan agar teman nyaman belajar.', 'Ikut berteriak keras.'], impact: 'Suasana belajar kembali tertib dan tenang.' },
+          { id: 'g3_1c', x: 35, y: 50, icon: '🚮🥤', label: 'Sampah di Jalan', bad: true, desc: 'Gelas plastik dibuang di jalur menuju sekolah.', fix: ['Membuang sampah ke tempat sampah.', 'Menendangnya ke selokan.'], impact: 'Jalur sekolah bersih dan bebas sampah.' },
+          { id: 'g3_1ok1', x: 14, y: 24, icon: '👋😊', label: 'Pamit Orang Tua', bad: false, desc: 'Berpamitan sebelum berangkat sekolah.' },
+          { id: 'g3_1ok2', x: 26, y: 25, icon: '🚶‍♂️✅', label: 'Jalan di Trotoar', bad: false, desc: 'Berjalan tertib di jalur pejalan kaki.' },
+          { id: 'g3_1ok3', x: 60, y: 22, icon: '👩‍🏫📖', label: 'Menyimak Guru', bad: false, desc: 'Mendengarkan guru dengan tertib di kelas.' },
+          { id: 'g3_1ok4', x: 74, y: 36, icon: '📚✨', label: 'Rak Buku Rapi', bad: false, desc: 'Buku tersusun rapi di rak.' },
+          { id: 'g3_1ok5', x: 86, y: 24, icon: '🤝🏠', label: 'Menyapa Teman', bad: false, desc: 'Menyapa teman dengan ramah.' },
+          { id: 'g3_1ok6', x: 16, y: 76, icon: '🌷💧', label: 'Menyiram Bunga', bad: false, desc: 'Menyiram tanaman taman agar subur.' },
+          { id: 'g3_1ok7', x: 49, y: 74, icon: '🧹🏫', label: 'Piket Kelas', bad: false, desc: 'Menyapu kelas sesuai jadwal piket.' },
+          { id: 'g3_1ok8', x: 72, y: 68, icon: '🗑️✅', label: 'Buang di Tong', bad: false, desc: 'Membuang sampah tepat ke tempatnya.' },
+          { id: 'g3_1ok9', x: 86, y: 76, icon: '🪑✨', label: 'Bangku Terawat', bad: false, desc: 'Bangku taman bersih dan rapi.' }
+        ]
+      },
+      {
+        title: 'Level 2: Rumah & Rumah Teman',
+        spots: [
+          { id: 'g3_2a', x: 14, y: 24, icon: '🛏️🌀', label: 'Kasur Acak', bad: true, desc: 'Selimut dan bantal dibiarkan berantakan.', fix: ['Melipat selimut dan merapikan bantal.', 'Membiarkannya menumpuk.'], impact: 'Kamar tidur rapi dan nyaman.' },
+          { id: 'g3_2b', x: 85, y: 24, icon: '🧸💥', label: 'Mainan di Rumah Teman', bad: true, desc: 'Mainan berserakan setelah bermain di rumah teman.', fix: ['Membantu merapikan mainan kembali ke tempatnya.', 'Pulang begitu saja tanpa merapikan.'], impact: 'Rumah teman rapi dan pertemanan rukun.' },
+          { id: 'g3_2c', x: 26, y: 55, icon: '👕👟', label: 'Sepatu di Jalan', bad: true, desc: 'Sepatu dilepas sembarangan di jalur jalan.', fix: ['Meletakkan sepatu di rak sepatu.', 'Membiarkannya di tengah jalan.'], impact: 'Jalur aman dan sepatu rapi.' },
+          { id: 'g3_2ok1', x: 35, y: 25, icon: '🧹🏠', label: 'Bantu Ibu', bad: false, desc: 'Membantu menyapu lantai rumah.' },
+          { id: 'g3_2ok2', x: 52, y: 22, icon: '📖✅', label: 'Belajar Tertib', bad: false, desc: 'Mengerjakan tugas dengan tekun.' },
+          { id: 'g3_2ok3', x: 68, y: 42, icon: '🚪🙏', label: 'Ketuk Pintu', bad: false, desc: 'Mengucap salam saat bertamu.' },
+          { id: 'g3_2ok4', x: 14, y: 76, icon: '🌳😊', label: 'Main Bergiliran', bad: false, desc: 'Bermain ayunan secara bergantian.' },
+          { id: 'g3_2ok5', x: 49, y: 46, icon: '🚲✅', label: 'Sepeda Rapi', bad: false, desc: 'Memarkir sepeda di tepi halaman.' },
+          { id: 'g3_2ok6', x: 49, y: 78, icon: '🥤🗑️', label: 'Buang Botol', bad: false, desc: 'Membuang botol kosong ke tong sampah.' },
+          { id: 'g3_2ok7', x: 74, y: 68, icon: '🌺✨', label: 'Tanaman Rapi', bad: false, desc: 'Tanaman hias tertata indah.' },
+          { id: 'g3_2ok8', x: 86, y: 76, icon: '👵🤝', label: 'Sopan ke Tetangga', bad: false, desc: 'Menyapa tetangga dengan santun.' },
+          { id: 'g3_2ok9', x: 62, y: 25, icon: '🍽️✨', label: 'Rapikan Piring', bad: false, desc: 'Membawa piring ke dapur setelah makan.' }
+        ]
+      },
+      {
+        title: 'Level 3: Masyarakat',
+        spots: [
+          { id: 'g3_3a', x: 16, y: 76, icon: '🥾🌱', label: 'Injak Tanaman', bad: true, desc: 'Berlari melintasi petak bunga dan menginjak tanaman.', fix: ['Berjalan di jalur setapak dan merawat tanaman.', 'Menginjak tanaman agar jalan pintas.'], impact: 'Tanaman taman tumbuh subur dan asri.' },
+          { id: 'g3_3b', x: 86, y: 76, icon: '🎨🚏', label: 'Coret Fasilitas Umum', bad: true, desc: 'Dinding fasilitas umum dicoret-coret.', fix: ['Menjaga fasilitas umum tetap bersih dan tidak mencoretnya.', 'Menambah coretan baru.'], impact: 'Fasilitas umum tetap bersih dan nyaman dipakai bersama.' },
+          { id: 'g3_3c', x: 56, y: 46, icon: '🛍️🌊', label: 'Sampah Tepi Jalan', bad: true, desc: 'Kantong sampah diletakkan di tepi jalan bukan di tempatnya.', fix: ['Membuang sampah di tempat sampah yang disediakan.', 'Membiarkannya menumpuk di tepi jalan.'], impact: 'Lingkungan bersih dan tidak berbau.' },
+          { id: 'g3_3ok1', x: 14, y: 24, icon: '🏡✨', label: 'Halaman Bersih', bad: false, desc: 'Halaman rumah disapu setiap pagi.' },
+          { id: 'g3_3ok2', x: 32, y: 25, icon: '🚸✅', label: 'Menyeberang Tertib', bad: false, desc: 'Menyeberang dengan hati-hati.' },
+          { id: 'g3_3ok3', x: 52, y: 22, icon: '🏫🇮🇩', label: 'Sekolah Tertib', bad: false, desc: 'Lingkungan sekolah rapi.' },
+          { id: 'g3_3ok4', x: 74, y: 36, icon: '🧹👥', label: 'Kerja Bakti', bad: false, desc: 'Warga bergotong royong membersihkan lingkungan.' },
+          { id: 'g3_3ok5', x: 86, y: 24, icon: '🤝😊', label: 'Rukun Warga', bad: false, desc: 'Warga saling menghormati.' },
+          { id: 'g3_3ok6', x: 30, y: 58, icon: '🌳💚', label: 'Pohon Rindang', bad: false, desc: 'Pohon terawat membuat udara sejuk.' },
+          { id: 'g3_3ok7', x: 49, y: 78, icon: '🗑️♻️', label: 'Pilah Sampah', bad: false, desc: 'Memilah sampah sesuai tempatnya.' },
+          { id: 'g3_3ok8', x: 72, y: 68, icon: '🪑😊', label: 'Duduk Tertib', bad: false, desc: 'Duduk tertib di bangku taman.' },
+          { id: 'g3_3ok9', x: 20, y: 40, icon: '🚲🔔', label: 'Sepeda Pelan', bad: false, desc: 'Bersepeda pelan dan sopan.' }
+        ]
+      }
+    ];
+
+    let g3Lvl = 0;
+    let g3Checked = {};
+    let nearG3Spot = null;
+
+    function initGame3(lvlIdx = 0) {
+      g3Lvl = lvlIdx;
+      g3Checked = {};
+      arenaPos.g3 = { x: 50, y: 50 };
+      const p = document.getElementById('g3-player');
+      if (p) { p.style.left = '50%'; p.style.top = '50%'; }
+      goToScreen('screen-game3');
+      renderGame3();
+    }
+
+    function renderGame3() {
+      const lvl = GAME3_LEVELS[g3Lvl];
+      document.getElementById('g3-level-label').textContent = lvl.title;
+      const badFound = lvl.spots.filter((s) => s.bad && g3Checked[s.id]).length;
+      document.getElementById('g3-bad-count').textContent = `${badFound}/3`;
+
+      document.getElementById('g3-level-tabs').innerHTML = GAME3_LEVELS.map(
+        (_, idx) => `<button type="button" onclick="initGame3(${idx})" class="c-btn ${idx === g3Lvl ? 'gold' : 'blue'} sm">Lv ${idx + 1}</button>`
+      ).join('');
+
+      document.getElementById('g3-spots-slot').innerHTML = lvl.spots.map((s) => {
+        const done = !!g3Checked[s.id];
+        return `
+          <div id="g3-spot-${s.id}" onclick="handleG3SpotById('${s.id}')" class="spot-marker ${done ? 'done' : ''}" style="left:${s.x}%; top:${s.y}%;">
+            <div class="spot-bubble">${done ? (s.bad ? '✅' : '👍') : s.icon}</div>
+            <div class="spot-label">${s.label}</div>
+          </div>
+        `;
+      }).join('');
+
+      updateG3Proximity();
+    }
+
+    function updateG3Proximity() {
+      const lvl = GAME3_LEVELS[g3Lvl];
+      const p = arenaPos.g3;
+      nearG3Spot = null;
+      lvl.spots.forEach((s) => {
+        const el = document.getElementById('g3-spot-' + s.id);
+        if (!g3Checked[s.id] && distancePct(p.x, p.y, s.x, s.y) < 10.5) {
+          nearG3Spot = s;
+          if (el) el.classList.add('near');
+        } else if (el) {
+          el.classList.remove('near');
+        }
+      });
+
+      const slot = document.getElementById('g3-action-slot');
+      slot.innerHTML = nearG3Spot
+        ? `<button type="button" onclick="handleG3Spot(nearG3Spot)" class="c-btn sm">🔍 PERIKSA: ${nearG3Spot.label}</button>`
+        : '';
+    }
+
+    function handleG3SpotById(id) {
+      const s = GAME3_LEVELS[g3Lvl].spots.find((item) => item.id === id);
+      if (s) handleG3Spot(s);
+    }
+
+    function handleG3Spot(s) {
+      if (g3Checked[s.id]) {
+        openModal(`
+          <h3 class="text-lg font-bold text-slate-800">ℹ️ ${s.label}</h3>
+          <p class="mt-2 font-bold text-slate-600 text-sm">Situasi ini sudah diperiksa. Ayo cari perilaku tidak tertib lainnya!</p>
+          <div class="mt-4 text-right"><button type="button" onclick="closeModal()" class="c-btn sm">LANJUT ▶</button></div>
+        `);
+        return;
+      }
+
+      openModal(`
+        <span class="inline-block bg-purple-700 text-white text-xs font-extrabold px-3 py-1 rounded-full mb-2">🐰 Nana • Pengamatan</span>
+        <h3 class="text-lg font-bold text-slate-900">${s.icon} ${s.label}</h3>
+        <p class="mt-1.5 font-bold text-slate-700 text-sm">${s.desc}</p>
+        <p class="mt-3 font-extrabold text-blue-900 text-sm">Apakah perilaku ini sesuai aturan?</p>
+        <div class="grid grid-cols-2 gap-2.5 mt-2">
+          <button type="button" onclick="judgeG3('${s.id}', true)" class="c-btn green sm">✅ SESUAI ATURAN</button>
+          <button type="button" onclick="judgeG3('${s.id}', false)" class="c-btn sm">⚠️ TIDAK SESUAI</button>
+        </div>
+        <div id="g3-follow" class="mt-3"></div>
+      `);
+    }
+
+    function judgeG3(id, saysOk) {
+      const s = GAME3_LEVELS[g3Lvl].spots.find((item) => item.id === id);
+      const area = document.getElementById('g3-follow');
+
+      if (!s.bad) {
+        g3Checked[s.id] = true;
+        renderGame3();
+        if (saysOk) {
+          adjustScore(10);
+          area.innerHTML = `<div class="p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-emerald-900 font-bold text-sm">👍 Benar! Perilaku ini sudah sesuai aturan (+10 Poin). Ayo cari perilaku tidak tertib!</div><div class="mt-2 text-right"><button type="button" onclick="closeModal()" class="c-btn green sm">LANJUT ▶</button></div>`;
+        } else {
+          adjustScore(-10); adjustStars(-1);
+          area.innerHTML = `<div class="p-3 rounded-2xl bg-rose-50 border-2 border-rose-400 text-rose-900 font-bold text-sm">💡 Terkecoh! “${s.label}” sebenarnya sudah sesuai aturan. Cari perilaku yang melanggar aturan ya!</div><div class="mt-2 text-right"><button type="button" onclick="closeModal()" class="c-btn sm">LANJUT ▶</button></div>`;
+        }
+        return;
+      }
+
+      if (!saysOk) adjustScore(10);
+      else { adjustScore(-10); adjustStars(-1); }
+
+      area.innerHTML = `
+        <div class="p-3 rounded-2xl bg-orange-50 border-2 border-orange-400 font-bold text-sm">
+          <p class="text-orange-950">Pilih tindakan yang tepat untuk memperbaiki situasi ini:</p>
+          ${s.fix.map((f, idx) => `<button type="button" onclick="fixG3('${s.id}', ${idx})" class="choice-btn">${String.fromCharCode(65 + idx)}. ${f}</button>`).join('')}
+        </div>
+      `;
+    }
+
+    function fixG3(id, idx) {
+      const lvl = GAME3_LEVELS[g3Lvl];
+      const s = lvl.spots.find((item) => item.id === id);
+      const ok = idx === 0;
+      if (ok) { adjustScore(10); adjustStars(1); }
+      else { adjustScore(-10); adjustStars(-1); }
+
+      g3Checked[s.id] = true;
+      renderGame3();
+      const found = lvl.spots.filter((x) => x.bad && g3Checked[x.id]).length;
+
+      document.getElementById('g3-follow').innerHTML = `
+        <div class="p-3 rounded-2xl border-2 font-bold text-sm ${ok ? 'bg-emerald-50 border-emerald-500 text-emerald-900' : 'bg-rose-50 border-rose-400 text-rose-900'}">
+          ${ok ? '🌟 Tindakan Tepat! (+10 Poin & +1 ⭐)' : '💡 Tindakan terbaik adalah pilihan A.'}
+          <div class="mt-1"><strong>Dampak:</strong> ${s.impact}</div>
+        </div>
+        <div class="mt-2.5 text-right">
+          ${
+            found >= 3
+              ? `<button type="button" onclick="closeModal(); nextGame3Level();" class="c-btn green sm">${g3Lvl < 2 ? 'LANJUT LEVEL BERIKUTNYA ▶' : 'SELESAI GAME 3 🏆'}</button>`
+              : `<button type="button" onclick="closeModal()" class="c-btn sm">CARI PERILAKU TIDAK TERTIB (${found}/3) ▶</button>`
+          }
+        </div>
+      `;
+    }
+
+    function nextGame3Level() {
+      if (g3Lvl < GAME3_LEVELS.length - 1) {
+        initGame3(g3Lvl + 1);
+      } else {
+        state.completedGames[2] = true;
+        openModal(`
+          <div class="text-center">
+            <div class="text-5xl">🚶🏆⭐</div>
+            <h3 class="text-2xl font-bold text-emerald-700 mt-2">Permainan 3 Selesai!</h3>
+            <p class="mt-2 font-bold text-slate-700">Hebat! Kamu menemukan semua perilaku tidak tertib di jalur petualangan!</p>
+            <div class="mt-4"><button type="button" onclick="closeModal(); goToScreen('screen-map');" class="c-btn green">KEMBALI KE PETA ▶</button></div>
+          </div>
+        `);
+      }
+    }
+
+    /* =======================================================================
+       GAME 4 – TATA LINGKUNGAN SEKOLAH
+       ======================================================================= */
+    const GAME4_LEVELS = [
+      {
+        title: 'Level 1: Ruang Kelas',
+        doneBanner: '✨ Ruang Kelas Rapi & Bersih! Buku, alat tulis, sampah, dan sapu sudah tertata.',
+        bg: `<svg viewBox="0 0 1000 560" class="w-full h-full" preserveAspectRatio="none">
+          <rect width="1000" height="365" fill="#fef9c3"/>
+          <rect y="365" width="1000" height="195" fill="#fde68a" stroke="#d97706" stroke-width="4"/>
+          <rect x="260" y="55" width="380" height="145" rx="10" fill="#14532d" stroke="#78350f" stroke-width="8"/>
+          <text x="450" y="122" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">KELAS IV SD • TERTIB & BERSIH</text>
+          <rect x="250" y="340" width="220" height="125" rx="14" fill="#d97706" stroke="#78350f" stroke-width="5"/>
+          <text x="360" y="408" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">MEJA BELAJAR</text>
+        </svg>`,
+        items: [
+          { id: 'g4_buku', icon: '📚', label: 'Buku di Meja', messy: { x: 32, y: 66 }, clean: { x: 82, y: 44 }, zone: '📚 Rak Buku', zPos: { x: 82, y: 44 }, cat: 'Kewajiban merawat perlengkapan belajar', reason: 'Buku yang menumpuk membuat ruang belajar sempit dan mudah terlipat.', goodImp: 'Meja lega dan buku tersusun rapi.', badImp: 'Buku berantakan dan mudah rusak.' },
+          { id: 'g4_pensil', icon: '✏️', label: 'Alat Tulis Acak', messy: { x: 44, y: 72 }, clean: { x: 63, y: 52 }, zone: '🖊️ Wadah Alat Tulis', zPos: { x: 63, y: 52 }, cat: 'Aturan menjaga barang pribadi', reason: 'Pensil dan penghapus kecil mudah jatuh atau hilang.', goodImp: 'Alat tulis aman dan mudah diambil.', badImp: 'Alat tulis sering hilang atau jatuh.' },
+          { id: 'g4_sampah', icon: '🗞️', label: 'Sampah di Lantai', messy: { x: 24, y: 82 }, clean: { x: 14, y: 68 }, zone: '🗑️ Tong Sampah', zPos: { x: 14, y: 68 }, cat: 'Kewajiban menjaga kebersihan kelas', reason: 'Sampah di lantai membuat kelas kotor dan tidak sehat.', goodImp: 'Lantai kelas bersih dan nyaman.', badImp: 'Kelas menjadi kotor dan kurang nyaman.' },
+          { id: 'g4_sapu', icon: '🧹', label: 'Sapu di Jalan', messy: { x: 68, y: 78 }, clean: { x: 90, y: 74 }, zone: '🧹 Sudut Piket', zPos: { x: 90, y: 74 }, cat: 'Kewajiban piket & keselamatan kelas', reason: 'Sapu tergeletak bisa membuat siswa tersandung.', goodImp: 'Jalur aman dan sapu tersimpan rapi.', badImp: 'Berisiko membuat orang tersandung.' }
+        ]
+      },
+      {
+        title: 'Level 2: Lorong & Kelas Lain',
+        doneBanner: '✨ Lorong & Area Antar-Kelas Tertib! Jalur aman dan tidak mengganggu kelas lain.',
+        bg: `<svg viewBox="0 0 1000 560" class="w-full h-full" preserveAspectRatio="none">
+          <rect width="1000" height="330" fill="#e0f2fe"/>
+          <rect y="330" width="1000" height="230" fill="#cbd5e1" stroke="#64748b" stroke-width="4"/>
+          <rect x="410" y="95" width="160" height="235" rx="8" fill="#b45309" stroke="#78350f" stroke-width="6"/>
+          <rect x="430" y="62" width="120" height="26" rx="6" fill="#fff" stroke="#0284c7" stroke-width="3"/>
+          <text x="490" y="80" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">KELAS V</text>
+        </svg>`,
+        items: [
+          { id: 'g4_sepatu', icon: '👟', label: 'Sepatu di Lorong', messy: { x: 48, y: 66 }, clean: { x: 16, y: 54 }, zone: '👞 Rak Sepatu', zPos: { x: 16, y: 54 }, cat: 'Aturan ketertiban bersama', reason: 'Sepatu di lorong menghalangi jalan siswa lain.', goodImp: 'Lorong lapang dan sepatu rapi.', badImp: 'Menghambat jalan di lorong.' },
+          { id: 'g4_tas', icon: '🎒', label: 'Tas di Depan Pintu', messy: { x: 35, y: 74 }, clean: { x: 28, y: 42 }, zone: '🗄️ Tempat Tas', zPos: { x: 28, y: 42 }, cat: 'Kewajiban merapikan barang pribadi', reason: 'Tas di depan pintu menghalangi akses keluar-masuk.', goodImp: 'Pintu bebas hambatan dan tas aman.', badImp: 'Mengganggu keluar-masuk kelas.' },
+          { id: 'g4_botol', icon: '🥤', label: 'Gelas di Lorong', messy: { x: 64, y: 72 }, clean: { x: 84, y: 68 }, zone: '🗑️ Tong Lorong', zPos: { x: 84, y: 68 }, cat: 'Kewajiban menjaga kebersihan sekolah', reason: 'Sisa minuman bisa tumpah dan membuat lantai licin.', goodImp: 'Lorong kering dan bersih.', badImp: 'Lantai lorong menjadi kotor/licin.' }
+        ]
+      },
+      {
+        title: 'Level 3: Taman & Halaman Sekolah',
+        doneBanner: '✨ Taman & Halaman Sekolah Asri! Tanaman terawat dan lingkungan bersih.',
+        bg: `<svg viewBox="0 0 1000 560" class="w-full h-full" preserveAspectRatio="none">
+          <rect width="1000" height="240" fill="#bae6fd"/>
+          <rect y="240" width="1000" height="320" fill="#86efac"/>
+          <path d="M 120,560 Q 340,390 520,390 T 900,290" fill="none" stroke="#fde68a" stroke-width="64" stroke-linecap="round"/>
+          <rect x="115" y="195" width="24" height="75" rx="6" fill="#78350f"/>
+          <circle cx="127" cy="175" r="54" fill="#16a34a"/>
+          <rect x="405" y="75" width="190" height="54" rx="10" fill="#fef3c7" stroke="#15803d" stroke-width="4"/>
+          <text x="500" y="108" text-anchor="middle" font-size="14" font-weight="900" fill="#14532d">TAMAN SEKOLAH</text>
+        </svg>`,
+        items: [
+          { id: 'g4_pot', icon: '🪴', label: 'Pot Miring', messy: { x: 42, y: 68 }, clean: { x: 76, y: 52 }, zone: '🌷 Barisan Pot', zPos: { x: 76, y: 52 }, cat: 'Kewajiban merawat tanaman sekolah', reason: 'Pot miring di jalur dapat pecah bila tersenggol.', goodImp: 'Taman indah dan tanaman terawat.', badImp: 'Pot bisa pecah dan jalur terhalang.' },
+          { id: 'g4_gembor', icon: '🚿', label: 'Gembor di Jalan', messy: { x: 26, y: 76 }, clean: { x: 88, y: 74 }, zone: '🏡 Alat Kebun', zPos: { x: 88, y: 74 }, cat: 'Tanggung jawab merapikan alat', reason: 'Alat siram di jalan bisa membuat orang tersandung.', goodImp: 'Alat kebun rapi dan aman.', badImp: 'Mengganggu pejalan kaki.' },
+          { id: 'g4_daun', icon: '🍂', label: 'Sampah Taman', messy: { x: 58, y: 74 }, clean: { x: 15, y: 66 }, zone: '🗑️ Tong Taman', zPos: { x: 15, y: 66 }, cat: 'Kewajiban menjaga keasrian taman', reason: 'Sampah menumpuk mengurangi keindahan taman.', goodImp: 'Taman bersih dan sejuk.', badImp: 'Taman tampak kurang terawat.' }
+        ]
+      }
+    ];
+
+    let g4Lvl = 0;
+    let g4Picked = null;
+    let g4Pending = null;
+    let g4DoneMap = {};
+    let nearG4Item = null;
+
+    function initGame4(lvlIdx = 0) {
+      g4Lvl = lvlIdx;
+      g4Picked = null;
+      g4Pending = null;
+      g4DoneMap = {};
+      arenaPos.g4 = { x: 50, y: 84 };
+      const p = document.getElementById('g4-player');
+      if (p) { p.style.left = '50%'; p.style.top = '84%'; }
+      goToScreen('screen-game4');
+      renderGame4();
+    }
+
+    function renderGame4() {
+      const lvl = GAME4_LEVELS[g4Lvl];
+      document.getElementById('g4-level-label').textContent = lvl.title;
+      document.getElementById('g4-bg-slot').innerHTML = lvl.bg;
+
+      document.getElementById('g4-level-tabs').innerHTML = GAME4_LEVELS.map(
+        (_, idx) => `<button type="button" onclick="initGame4(${idx})" class="c-btn ${idx === g4Lvl ? 'gold' : 'blue'} sm">Lv ${idx + 1}</button>`
+      ).join('');
+
+      const doneCnt = lvl.items.filter((it) => !!g4DoneMap[it.id]).length;
+      const allDone = doneCnt === lvl.items.length;
+
+      const banner = document.getElementById('g4-status-banner');
+      const statusEl = document.getElementById('g4-status-text');
+      if (allDone) {
+        banner.style.animation = 'celebrateGlow 1.5s infinite';
+        statusEl.textContent = lvl.doneBanner;
+      } else {
+        banner.style.animation = 'none';
+        statusEl.textContent = `📦 Barang Tertata: ${doneCnt} / ${lvl.items.length} di ${lvl.title}`;
+      }
+
+      document.getElementById('g4-zones-slot').innerHTML = lvl.items.map((it) => {
+        const done = !!g4DoneMap[it.id];
+        const ready = g4Picked && g4Picked.id === it.id;
+        return `
+          <div onclick="placeInG4Zone('${it.id}')" ondragover="event.preventDefault()" ondrop="onDropG4Zone(event, '${it.id}')" class="g4-drop-zone ${done ? 'done-zone' : ready ? 'ready-zone' : ''}" style="left:${it.zPos.x}%; top:${it.zPos.y}%;">
+            ${done ? '✅ ' : '📍 '}${it.zone}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('g4-items-slot').innerHTML = lvl.items.map((it) => {
+        const done = !!g4DoneMap[it.id];
+        const picked = g4Picked && g4Picked.id === it.id;
+        const pos = done ? it.clean : it.messy;
+        return `
+          <div draggable="${!done}" ondragstart="onDragG4Item(event, '${it.id}')" onclick="pickG4Item('${it.id}')" class="g4-item-chip ${done ? 'placed' : ''} ${picked ? 'picked' : ''}" style="left:${pos.x}%; top:${pos.y}%;">
+            <div class="spot-bubble">${done ? '✨' + it.icon : it.icon}</div>
+            <div class="spot-label">${done ? 'Tertata Rapi' : it.label}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('g4-chips-bar').innerHTML = lvl.items.map((it) => {
+        const done = !!g4DoneMap[it.id];
+        const picked = g4Picked && g4Picked.id === it.id;
+        return `<button type="button" onclick="pickG4Item('${it.id}')" class="c-btn ${done ? 'green' : picked ? 'gold' : 'blue'} sm">${it.icon} ${done ? 'Rapi' : it.label.split(' ')[0]}</button>`;
+      }).join('');
+
+      updateG4Proximity();
+
+      if (allDone) {
+        setTimeout(() => {
+          openModal(`
+            <div class="text-center">
+              <div class="text-5xl">✨🏫🌿</div>
+              <h3 class="text-2xl font-bold text-emerald-700 mt-2">${lvl.title} Tertata!</h3>
+              <p class="mt-2 font-bold text-slate-700">${lvl.doneBanner}</p>
+              <div class="mt-4">
+                <button type="button" onclick="closeModal(); nextGame4Level();" class="c-btn green">
+                  ${g4Lvl < 2 ? 'LANJUT KE LEVEL BERIKUTNYA ▶' : 'LIHAT POHON BINTANGKU 🌟'}
+                </button>
+              </div>
+            </div>
+          `);
+        }, 450);
+      }
+    }
+
+    function updateG4Proximity() {
+      const lvl = GAME4_LEVELS[g4Lvl];
+      const p = arenaPos.g4;
+      nearG4Item = null;
+      lvl.items.forEach((it) => {
+        if (!g4DoneMap[it.id] && distancePct(p.x, p.y, it.messy.x, it.messy.y) < 12) {
+          nearG4Item = it;
+        }
+      });
+    }
+
+    function pickG4Item(id) {
+      const it = GAME4_LEVELS[g4Lvl].items.find((x) => x.id === id);
+      if (!it || g4DoneMap[it.id]) return;
+      g4Picked = it;
+      document.getElementById('g4-guide-msg').innerHTML = `Kamu memilih <strong>${it.icon} ${it.label}</strong>! Sekarang ketuk tempat tujuan <strong>${it.zone}</strong>!`;
+      renderGame4();
+    }
+
+    function onDragG4Item(ev, id) {
+      const it = GAME4_LEVELS[g4Lvl].items.find((x) => x.id === id);
+      if (it && !g4DoneMap[it.id]) {
+        g4Picked = it;
+        ev.dataTransfer.setData('text/plain', id);
+      }
+    }
+
+    function onDropG4Zone(ev, zoneOwnerId) {
+      ev.preventDefault();
+      const raw = ev.dataTransfer.getData('text/plain');
+      if (raw) {
+        const it = GAME4_LEVELS[g4Lvl].items.find((x) => x.id === raw);
+        if (it) g4Picked = it;
+      }
+      placeInG4Zone(zoneOwnerId);
+    }
+
+    function placeInG4Zone(zoneOwnerId) {
+      if (!g4Picked) {
+        document.getElementById('g4-guide-msg').textContent = 'Pilih dulu benda yang belum rapi, lalu ketuk tempat tujuannya!';
+        return;
+      }
+      const chosen = g4Picked;
+      if (chosen.id === zoneOwnerId) {
+        g4Picked = null;
+        g4Pending = chosen;
+        renderGame4();
+        openG4Question(chosen);
+      } else {
+        adjustScore(-10); adjustStars(-1);
+        g4Picked = null;
+        document.getElementById('g4-guide-msg').innerHTML = `⚠️ Belum pas (-10 Poin & -1 ⭐)! <strong>${chosen.icon} ${chosen.label}</strong> seharusnya ke <strong>${chosen.zone}</strong>.`;
+        renderGame4();
+      }
+    }
+
+    function openG4Question(item) {
+      const rightText = `Termasuk ${item.cat}. Alasannya: ${item.reason} Dampaknya: ${item.goodImp}`;
+      const wrongText = `Bukan aturan sekolah. Alasannya: barang boleh diletakkan sembarangan. Dampaknya: ${item.badImp}`;
+      const opts = [
+        { t: rightText, ok: true },
+        { t: wrongText, ok: false }
+      ].sort(() => Math.random() - 0.5);
+
+      openModal(`
+        <span class="inline-block bg-emerald-600 text-white text-xs font-extrabold px-3 py-1 rounded-full mb-2">🐰 Nana • Kategori, Alasan & Dampak</span>
+        <h3 class="text-lg font-bold text-slate-900">📍 ${item.icon} ${item.label} → ${item.zone}</h3>
+        <p class="mt-1.5 font-bold text-slate-700 text-sm">Jawablah: termasuk apa tindakan ini, alasannya, dan dampaknya?</p>
+        <div id="g4-q-list" class="mt-2">
+          ${opts.map((o, idx) => `<button type="button" onclick="answerG4(this, ${o.ok})" class="choice-btn">${String.fromCharCode(65 + idx)}. ${o.t}</button>`).join('')}
+        </div>
+        <div id="g4-q-fb" class="mt-3"></div>
+      `);
+    }
+
+    function answerG4(btn, ok) {
+      document.querySelectorAll('#g4-q-list .choice-btn').forEach((b) => (b.disabled = true));
+      btn.classList.add(ok ? 'right' : 'wrong');
+      if (ok) { adjustScore(10); adjustStars(1); }
+      else { adjustScore(-10); adjustStars(-1); }
+
+      if (g4Pending) {
+        g4DoneMap[g4Pending.id] = true;
+        g4Pending = null;
+      }
+      renderGame4();
+
+      document.getElementById('g4-q-fb').innerHTML = `
+        <div class="p-3 rounded-2xl border-2 font-bold text-sm ${ok ? 'bg-emerald-50 border-emerald-500 text-emerald-900' : 'bg-rose-50 border-rose-400 text-rose-900'}">
+          ${ok ? '🌟 Tepat sekali! (+10 Poin & +1 ⭐)' : '💡 Menata barang pada tempatnya adalah kewajiban agar lingkungan bersih dan aman.'}
+        </div>
+        <div class="mt-2.5 text-right"><button type="button" onclick="closeModal()" class="c-btn green sm">LANJUT ▶</button></div>
+      `;
+    }
+
+    function nextGame4Level() {
+      if (g4Lvl < GAME4_LEVELS.length - 1) {
+        initGame4(g4Lvl + 1);
+      } else {
+        state.completedGames[3] = true;
+        goToScreen('screen-startree');
+      }
+    }
+
+    /* =======================================================================
+       STAR TREE & CERTIFICATE
+       ======================================================================= */
+    const TREE_SLOTS = [
+      [210, 62], [172, 92], [248, 92], [142, 134], [210, 128], [278, 134],
+      [118, 174], [174, 168], [246, 168], [302, 174], [150, 206], [210, 202],
+      [270, 206], [190, 108], [230, 108], [156, 152], [264, 152], [210, 162],
+      [128, 154], [292, 154], [184, 192], [236, 192], [210, 82], [160, 118],
+      [260, 118]
+    ];
+
+    function renderStarTree() {
+      const grp = document.getElementById('startree-stars-group');
+      const count = Math.max(0, Number(state.stars) || 0);
+      let svg = '';
+      for (let i = 0; i < count; i++) {
+        let [x, y] = TREE_SLOTS[i] || [210, 140];
+        if (i >= TREE_SLOTS.length) {
+          const k = i - TREE_SLOTS.length;
+          x = Math.max(65, Math.min(355, 210 + Math.cos(k * 0.9) * (50 + (k % 3) * 14)));
+          y = Math.max(55, Math.min(220, 148 + Math.sin(k * 0.9) * (36 + (k % 3) * 10)));
+        }
+        svg += `
+          <g transform="translate(${x}, ${y})" style="animation: starTwinkle ${(1.5 + (i % 4) * 0.3).toFixed(1)}s ${(i % 5) * 0.2}s infinite;">
+            <circle cx="0" cy="0" r="13" fill="#fef08a" opacity="0.45"/>
+            <polygon points="0,-12 4,-3.8 13,-3.2 6,2.6 8.2,11.5 0,6.8 -8.2,11.5 -6,2.6 -13,-3.2 -4,-3.8" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+          </g>
+        `;
+      }
+      grp.innerHTML = svg;
+
+      document.getElementById('tree-score').textContent = state.score;
+      document.getElementById('tree-stars').textContent = `${count} ⭐`;
+      document.getElementById('startree-message').textContent =
+        count === 0
+          ? 'Pohon bintangmu masih menanti bintang pertama! Yuk, mainkan misi di peta untuk menyalakan bintang!'
+          : `Hebat! Ada ${count} bintang menyala di Pohon Bintangmu atas usaha dan ketertibanmu!`;
+
+      let medal = '🥉 Anak Tertib';
+      if (count >= 12) medal = '🥇 Juara Anak Tertib';
+      else if (count >= 5) medal = '🥈 Petualang Disiplin';
+      document.getElementById('tree-medal').textContent = medal;
+
+      document.getElementById('tree-log-rumah').textContent = state.practiceLogs.rumah || 'Belum diisi';
+      document.getElementById('tree-log-sekolah').textContent = state.practiceLogs.sekolahDone ? '✅ Sudah diterapkan' : 'Belum dikonfirmasi';
+      document.getElementById('tree-log-masyarakat').textContent = state.practiceLogs.masyarakat || 'Belum diisi';
+    }
+
+    function renderCertificate() {
+      const animal = getAnimal();
+      document.getElementById('cert-name').textContent = state.playerName || 'Petualang Cilik';
+      document.getElementById('cert-animal').textContent = `${animal.emoji} ${animal.name}`;
+      document.getElementById('cert-score').textContent = state.score;
+      document.getElementById('cert-stars').textContent = `${state.stars} ⭐`;
+      document.getElementById('cert-date').textContent = new Date().toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    /* =======================================================================
+       MODAL & BOOT
+       ======================================================================= */
+    function openModal(html) {
+      releaseDir();
+      document.getElementById('modal-box').innerHTML = html;
+      document.getElementById('modal-overlay').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('open');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      mountSharedChrome();
+      renderAnimalGrid();
+      runIntroAnimation();
+    });
+  </script>
+</body>
+</html>
